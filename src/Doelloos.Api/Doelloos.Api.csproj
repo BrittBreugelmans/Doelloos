@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\Doelloos.Domain\Doelloos.Domain.csproj" />
+  </ItemGroup>
+</Project>
