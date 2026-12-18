@@ -34,9 +34,23 @@ Run from the repository root:
 
 ## Run the API
 
-```bash
-  dotnet run --project src/Doelloos.Web --launch-profile https
-  dotnet publish src/Doelloos.Web -c Release
-```
+  ```bash                                                                               
+  dotnet run --project src/Doelloos.Api --launch-profile https                          
+  ```                                                                                   
+
+The API listens on https://localhost:7252. HTTP requests to http://localhost:5043 are
+redirected to HTTPS.
+
+## Run the web app
+
+  ```bash                                                                               
+  dotnet run --project src/Doelloos.Web --launch-profile https                          
+  ```                                                                                   
+
+The app runs on https://localhost:7110 (HTTPS only). To create a production build:
+
+  ```bash                                                                               
+  dotnet publish src/Doelloos.Web -c Release                                            
+  ```               
 
 The API listens on https://localhost:7252. HTTP requests to http://localhost:5043 are redirected to HTTPS.   
