@@ -32,8 +32,11 @@
 ## Notes
 
 - This is a developer-facing infrastructure feature: the folder and project names
-  (`src/Doelloos.Domain`, `src/Doelloos.Api`, `tests/Doelloos.Domain.Tests`, `web/`) are the
+  (`src/Doelloos.Domain`, `src/Doelloos.Api`, `src/Doelloos.Web`, `tests/Doelloos.Domain.Tests`) are the
   requirement itself, as given by the user, so naming them is not an implementation leak.
   Frameworks, libraries and tools are deliberately left to `/speckit-plan`.
 - "Stakeholders" here are the project's developers; the spec avoids tooling detail beyond
   what the layout itself requires.
+- 2026-12-18: re-validated after the amendment to Blazor WebAssembly (constitution v1.1.0).
+  The app's technology is named only in the amendment note and the assumptions, because the
+  constitution itself fixes it.

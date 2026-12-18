@@ -8,6 +8,9 @@
 
 **Input**: User description: "Laten we de repo structuur opzetten. doelloos/ ├── src/ │ ├── Doelloos.Domain/ │ └── Doelloos.Api/ ├── tests/ │ └── Doelloos.Domain.Tests/ └── web/ ← React-app"
 
+**Amended**: 2026-12-18. The player-facing app moved from a React app in `web/` to a Blazor
+WebAssembly app in `src/Doelloos.Web/`, following constitution v1.1.0.
+
 ## Overview
 
 Doelloos needs a fixed, predictable repository layout before any game feature is built. The
@@ -21,10 +24,10 @@ Target layout (repository root):
 doelloos/
 ├── src/
 │   ├── Doelloos.Domain/        game rules, no outside dependencies
-│   └── Doelloos.Api/           service that exposes the game rules
-├── tests/
-│   └── Doelloos.Domain.Tests/  automated tests for the game rules
-└── web/                        player-facing app
+│   ├── Doelloos.Api/           service that exposes the game rules
+│   └── Doelloos.Web/           player-facing app
+└── tests/
+    └── Doelloos.Domain.Tests/  automated tests for the game rules
 ```
 
 The primary "users" of this feature are the people who develop and maintain Doelloos.
@@ -47,13 +50,13 @@ complete successfully with at least one passing test.
 **Acceptance Scenarios**:
 
 1. **Given** a fresh clone, **When** the developer runs the documented build command at the
-   repository root, **Then** the domain project, the service project and the test project all
-   build without errors or warnings treated as errors.
+   repository root, **Then** the domain project, the service project, the app project and the
+   test project all build without errors or warnings treated as errors.
 2. **Given** a fresh clone, **When** the developer runs the documented test command at the
    repository root, **Then** the test run discovers and passes at least one placeholder test
    in the domain test project.
 3. **Given** the restructured repository, **When** the developer lists the root, **Then** the
-   folders `src/`, `tests/` and `web/` exist and the old top-level `Doelloos/` project folder
+   folders `src/` and `tests/` exist and the old top-level `Doelloos/` project folder
    no longer exists.
 
 ---
@@ -78,6 +81,8 @@ test project each reference the domain project.
    references the domain project.
 3. **Given** the domain test project, **When** its dependencies are inspected, **Then** it
    references the domain project and not the service project.
+4. **Given** the app project, **When** its dependencies are inspected, **Then** it references
+   no other project in the repository, in particular not the domain project.
 
 ---
 
@@ -103,20 +108,20 @@ address; it responds successfully over HTTPS.
 
 ### User Story 4 - Run the player-facing app locally (Priority: P2)
 
-A developer installs the app's dependencies in `web/` and starts a development server that
-shows a placeholder start page.
+A developer starts the app from the repository root with one documented command and sees a
+placeholder start page over HTTPS.
 
 **Why this priority**: the frontend is needed for every user-visible feature, but a working
 skeleton is enough for now; UI design is decided separately.
 
-**Independent Test**: in `web/`, run the documented install and start commands and open the
-local address; a placeholder page loads without errors. Run the documented frontend build
-command; it succeeds.
+**Independent Test**: run the documented start command and open the local HTTPS address; a
+placeholder page loads without errors. Run the documented production build command; it
+succeeds.
 
 **Acceptance Scenarios**:
 
-1. **Given** a fresh clone, **When** the developer runs the documented install and start
-   commands in `web/`, **Then** a placeholder page is served locally without console errors.
+1. **Given** a fresh clone, **When** the developer runs the documented start command, **Then**
+   a placeholder page is served locally over HTTPS without console errors.
 2. **Given** the app skeleton, **When** the developer runs the documented production build
    command, **Then** the build succeeds.
 
@@ -130,16 +135,15 @@ command; it succeeds.
   leftover references to the old names.
 - Editor and OS clutter (`.DS_Store`, `.idea/`) currently appears as untracked files: it MUST
   be ignored by version control rather than committed.
-- Generated dependency folders in `web/` (e.g. installed packages, build output) MUST be
-  ignored by version control.
+- The app's build and publish output MUST be ignored by version control.
 - A developer opens the repository in an IDE: the solution file at the root MUST show all
-  three backend projects grouped under `src` and `tests`.
+  four projects grouped under `src` and `tests`.
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
-- **FR-001**: The repository MUST contain the top-level folders `src/`, `tests/` and `web/`,
+- **FR-001**: The repository MUST contain the top-level folders `src/` and `tests/`,
   plus project-wide files (solution file, ignore rules, readme, docs) at the root.
 - **FR-002**: `src/Doelloos.Domain/` MUST contain a domain library project that depends on no
   other project in the repository and on no web-hosting, persistence or frontend packages.
@@ -148,22 +152,26 @@ command; it succeeds.
 - **FR-004**: The service project MUST reference the domain project.
 - **FR-005**: `tests/Doelloos.Domain.Tests/` MUST contain a unit test project that references
   the domain project and contains at least one passing placeholder test.
-- **FR-006**: A single solution file at the repository root MUST include the domain, service
-  and test projects, so one build command and one test command at the root cover all of them.
-- **FR-007**: `web/` MUST contain a player-facing app skeleton that can be installed, started
-  locally and built for production with documented commands, and shows a placeholder page.
+- **FR-006**: A single solution file at the repository root MUST include the domain, service,
+  app and test projects, so one build command and one test command at the root cover all of
+  them.
+- **FR-007**: `src/Doelloos.Web/` MUST contain a player-facing app skeleton that can be started
+  locally over HTTPS and built for production with documented commands, and shows a
+  placeholder page.
 - **FR-008**: The app skeleton MUST NOT contain game logic or score calculation, and MUST NOT
   hardcode user-facing text beyond the placeholder needed to prove it runs (full translation
   setup is a later feature).
-- **FR-009**: Version-control ignore rules at the root MUST exclude backend build output,
-  frontend dependency and build folders, local secrets files, and editor/OS clutter.
+- **FR-009**: Version-control ignore rules at the root MUST exclude build and publish output, local secrets files, and editor/OS clutter.
 - **FR-010**: The old top-level `Doelloos/` folder MUST no longer exist after the move.
 - **FR-011**: A root readme MUST document prerequisites and the commands to build, test and run
   the service and the app.
 - **FR-012**: The structural choice MUST be recorded as an Architecture Decision Record in
   `docs/adr/` (constitution Principle V).
-- **FR-013**: All backend projects MUST target the same runtime version and use consistent
-  shared build settings (nullable checking and implicit usings, as the existing project does).
+- **FR-013**: All projects in the solution MUST target the same runtime version and use
+  consistent shared build settings (nullable checking and implicit usings, as the existing
+  project does).
+- **FR-014**: The app project MUST NOT reference the domain project; it reaches game logic
+  only through the service (constitution Principle I).
 
 ### Key Entities
 
@@ -172,7 +180,7 @@ command; it succeeds.
 - **Domain test project**: proves the game rules; depends on the domain project.
 - **App skeleton**: the player-facing app; talks only to the service, never to the domain
   directly.
-- **Solution file**: groups the three backend projects for building and testing together.
+- **Solution file**: groups all four projects for building and testing together.
 
 ## Success Criteria *(mandatory)*
 
@@ -187,7 +195,7 @@ command; it succeeds.
   web-hosting, persistence or frontend packages.
 - **SC-004**: 100% of the existing service settings files are present in the new service
   location, and 0 references to the old project names remain in the repository's code.
-- **SC-005**: After build, test and app install/build runs, the version-control status shows 0
+- **SC-005**: After build, test, run and app publish runs, the version-control status shows 0
   new untracked generated files.
 
 ## Assumptions
@@ -199,7 +207,7 @@ command; it succeeds.
   not recreated, so its history and settings are kept.
 - The runtime version already chosen in the existing project (the current LTS) is kept for all
   backend projects.
-- The `web/` skeleton is a minimal starter only. Installability as a PWA, the bilingual
+- The app skeleton is a minimal starter only. Installability as a PWA, the bilingual
   translation setup, accessibility checks and any UI design are out of scope and handled in
   later features; nothing in the skeleton may block them.
 - Persistence (database, migrations), authentication, CI pipelines, containerisation and
@@ -207,5 +215,7 @@ command; it succeeds.
 - No game rules are implemented; the domain project and its tests contain placeholders only.
 - No test project for the service or the app is created yet; one is added when the first
   behaviour there needs testing (Principle V, YAGNI).
-- Developers use macOS, Windows or Linux with the backend SDK and a JavaScript runtime
-  installed; the readme names the exact prerequisite versions.
+- Developers use macOS, Windows or Linux with the .NET SDK installed; no JavaScript runtime is
+  needed. The readme names the exact prerequisite version.
+- The app is a Blazor WebAssembly app (constitution v1.1.0, amended 2026-12-18). It replaces
+  the React app in `web/` from the original request.

@@ -26,7 +26,8 @@ User input for planning: "met Minimal APIs en PostgreSQL" (with Minimal APIs and
 ## R3 — Shared build settings
 
 - **Decision**: a root `Directory.Build.props` that sets `TargetFramework`, `Nullable`,
-  `ImplicitUsings` and `TreatWarningsAsErrors` for every backend project. The project files
+  `ImplicitUsings` and `TreatWarningsAsErrors` for every project,
+  the Blazor app included. The project files
   only hold what is specific to them.
 - **Rationale**: FR-013 requires consistent settings; three projects are a real second (and
   third) use case, so this is not premature abstraction (Principle V). Treating warnings as
@@ -96,31 +97,37 @@ User input for planning: "met Minimal APIs en PostgreSQL" (with Minimal APIs and
 
 ## R9 — Frontend skeleton
 
-- **Decision**: Vite with the official `react-ts` template in `web/` (React + TypeScript), npm
-  as package manager with `package-lock.json` committed, Node.js 24 LTS. **Only the template
-  is added in this feature**; Tailwind + shadcn/ui, react-i18next, PWA support and Vitest
-  arrive with the features that need them.
-- **Rationale**: Vite is the current standard (Create React App is deprecated); the
-  constitution requires React + TypeScript. Adding the rest now would be setup without a use
-  (Principle V), and the spec says UI design and translations are separate features.
-- **Alternatives considered**: Next.js (server rendering is not needed for an installable
-  client app backed by an API); pnpm (one more tool to install for no gain at this size).
+- **Decision** (amended 2026-12-18, constitution v1.1.0): a standalone Blazor WebAssembly app
+  in `src/Doelloos.Web`, created with `dotnet new blazorwasm --empty` and added to
+  `Doelloos.slnx`. Its `https` launch profile listens on HTTPS only. **Only the template is
+  added in this feature**; PWA support (`service-worker.js` + manifest), translations
+  (`IStringLocalizer` with `.resx`) and bUnit tests arrive with the features that need them.
+- **Rationale**: the owner wants to learn Blazor; one language and one build for the whole
+  solution; no Node.js prerequisite. The Blazor dev server does not redirect HTTP to HTTPS,
+  so dropping the HTTP address from the profile is the simplest way to stay HTTPS only.
+- **Alternatives considered**: React + TypeScript with Vite in `web/` (the original plan,
+  replaced by the constitution amendment); a Blazor Web App with server rendering (mixes the
+  app into a server and blurs the API boundary); the full template with sample pages (demo
+  code to delete); `--pwa` now (installability is a later feature).
 
 ## R10 — Frontend ↔ API connection and shared types
 
-- **Decision**: deferred. When the first API endpoint is consumed, add a Vite dev-server
-  proxy to the API and generate TypeScript types from the API's OpenAPI document
-  (`Microsoft.AspNetCore.OpenApi` + a generator such as `openapi-typescript`).
-- **Rationale**: nothing calls the API yet; an empty OpenAPI document generates no types.
-- **Alternatives considered**: wiring OpenAPI now (builds and docs with nothing in them).
+- **Decision** (amended 2026-12-18): deferred. When the app first calls the API, configure an
+  `HttpClient` with the API's base address in `Doelloos.Web`, enable CORS for the app's origin
+  in `Doelloos.Api`, and share request/response types through a small contracts project that
+  references nothing (never `Doelloos.Domain`).
+- **Rationale**: nothing calls the API yet; a contracts project without contracts is an
+  empty shell (Principle V).
+- **Alternatives considered**: referencing `Doelloos.Domain` from the app for its types
+  (forbidden by Principle I); generating clients from OpenAPI now (nothing to generate).
 
 ## R11 — Moving the existing project
 
 - **Decision**: `git mv Doelloos src/Doelloos.Api`, then rename `Doelloos.csproj` to
   `Doelloos.Api.csproj`. The namespace follows from the project name. Delete the
   untracked `bin/` and `obj/` folders before moving. The nested `Doelloos/.gitignore` is
-  replaced by one root `.gitignore` (from `dotnet new gitignore`, extended with Node/Vite,
-  `.DS_Store` and `.idea/` entries).
+  replaced by one root `.gitignore` (from `dotnet new gitignore`, extended with `.DS_Store`
+  and `.idea/` entries).
 - **Rationale**: `git mv` keeps file history (spec assumption); the staged rename
   `PijltjeWerpen.csproj → Doelloos.csproj` is absorbed into the same move, leaving no old
   names (SC-004).
@@ -131,7 +138,8 @@ User input for planning: "met Minimal APIs en PostgreSQL" (with Minimal APIs and
 
 - **Decision**: `docs/adr/` with a short Markdown format (Context / Decision /
   Consequences). This feature adds `0001-repository-structure.md` (layout, dependency
-  direction, deferral of persistence wiring) and `0002-minimal-apis.md`.
+  direction, deferral of persistence wiring), `0002-minimal-apis.md` and
+  `0003-blazor-webassembly.md`.
 - **Rationale**: constitution Principle V, FR-012.
 - **Alternatives considered**: one combined ADR (two independent decisions are easier to
   supersede separately).

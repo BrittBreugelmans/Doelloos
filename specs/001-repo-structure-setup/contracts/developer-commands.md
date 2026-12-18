@@ -10,18 +10,19 @@ without updating the readme.
 
 | Command | Expected result | Covers |
 |---------|-----------------|--------|
-| `dotnet build` | Builds `Doelloos.Domain`, `Doelloos.Api` and `Doelloos.Domain.Tests` from `Doelloos.slnx`; 0 errors, 0 warnings | FR-006, SC-001 |
+| `dotnet build` | Builds `Doelloos.Domain`, `Doelloos.Api`, `Doelloos.Web` and `Doelloos.Domain.Tests` from `Doelloos.slnx`; 0 errors, 0 warnings | FR-006, SC-001 |
 | `dotnet test` | Discovers and passes ≥ 1 test (the domain dependency guard) | FR-005, SC-001 |
 | `dotnet run --project src/Doelloos.Api --launch-profile https` | Service listens on `https://localhost:7252` | FR-003, US3 |
 
-## Frontend commands (run in `web/`)
+## App commands (run at the repository root)
 
 | Command | Expected result | Covers |
 |---------|-----------------|--------|
-| `npm ci` | Installs exactly the locked dependencies | FR-007 |
-| `npm run dev` | Serves the placeholder page on the Vite dev server (default `http://localhost:5173`) | FR-007, US4 |
-| `npm run build` | Type-checks and produces a production build in `web/dist/` | FR-007, US4 |
-| `npm run lint` | Lints the app with the template's ESLint configuration; 0 errors | FR-007 |
+| `dotnet run --project src/Doelloos.Web --launch-profile https` | Serves the placeholder page on `https://localhost:7110` (HTTPS only) | FR-007, US4 |
+| `dotnet publish src/Doelloos.Web -c Release` | Produces a production build with static files in `bin/Release/net10.0/publish/wwwroot/` | FR-007, US4 |
+
+The app has no separate install step: `dotnet build` at the root restores and builds it with
+the other projects.
 
 ## Service endpoint
 

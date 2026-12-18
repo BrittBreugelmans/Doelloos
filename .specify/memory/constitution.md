@@ -1,27 +1,3 @@
-<!--
-Sync Impact Report
-- Version change: 1.0.0 → 1.1.0 (MINOR: a technical constraint is replaced and Principle I is
-  expanded with one rule; no principle is removed or redefined)
-- Modified principles:
-  - I. Game Logic Is Isolated: added the rule that the frontend project MUST NOT reference
-    `Doelloos.Domain`
-- Modified sections:
-  - Technical Constraints → Frontend: "React with TypeScript" → "Blazor WebAssembly (standalone,
-    C#) in `src/Doelloos.Web`"
-- Added sections: none
-- Removed sections: none
-- Reason: the owner wants to learn Blazor; one language (C#) and one build for the whole solution.
-- Impact on existing work:
-  - ⚠ specs/001-repo-structure-setup/spec.md: input description, FR-007, User Story 4 (web/ React app)
-  - ⚠ specs/001-repo-structure-setup/plan.md, research.md (R9), data-model.md: frontend project and
-    allowed dependencies
-  - ⚠ specs/001-repo-structure-setup/tasks.md: T022–T025
-  - ⚠ specs/001-repo-structure-setup/contracts/developer-commands.md, quickstart.md: npm commands
-  - ⚠ README.md: Node.js prerequisite and `web/` row in the layout
-  - ✅ specs/002-darts-app-roadmap/spec.md: no frontend technology named
-  - ✅ .specify/templates/*: no frontend technology named
-- Deferred TODOs: none
--->
 # Doelloos Constitution
 
 ## Core Principles

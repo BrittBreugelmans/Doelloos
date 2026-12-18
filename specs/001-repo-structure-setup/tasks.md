@@ -100,14 +100,14 @@ verified on its own.
 
 ## Phase 6: User Story 4 - Run the player-facing app locally (Priority: P2)
 
-**Goal**: `web/` holds a Vite + React + TypeScript skeleton that installs, runs, lints and builds
+**Goal**: `src/Doelloos.Web` holds an empty Blazor WebAssembly app that builds with the solution, runs over HTTPS and publishes (amended 2026-12-18, constitution v1.1.0)
 
-**Independent Test**: quickstart.md §4: `npm ci`, `npm run dev`, `npm run build` and `npm run lint` all succeed in `web/`
+**Independent Test**: quickstart.md §4: `dotnet run --project src/Doelloos.Web --launch-profile https` shows the placeholder page, and `dotnet publish src/Doelloos.Web -c Release` succeeds
 
-- [ ] T022 [US4] Scaffold the app with `npm create vite@latest web -- --template react-ts` from the repository root and run `npm install` in `web/` to create `web/package-lock.json` (FR-007, research R9)
-- [ ] T023 [US4] Replace the template demo in `web/src/App.tsx` with a minimal placeholder page (app name and one sentence that it is under construction); delete the unused demo assets in `web/src/assets/` and `web/public/vite.svg` and their references in `web/index.html`, `web/src/App.tsx` and `web/src/App.css`; set `<title>` in `web/index.html` to `Doelloos` (FR-007, FR-008)
-- [ ] T024 [US4] Run `npm run lint` and `npm run build` in `web/`, then `npm run dev`, and open the page; fix until there are 0 lint errors, the build succeeds and the browser console is clean (contracts/developer-commands.md → Frontend commands)
-- [ ] T025 [US4] Add a "Run the web app" section to `README.md` with `npm ci`, `npm run dev`, `npm run build` and `npm run lint` (run in `web/`) (FR-011)
+- [X] T022 [US4] Scaffold the app with `dotnet new blazorwasm --empty -o src/Doelloos.Web` from the repository root; remove `TargetFramework`, `Nullable` and `ImplicitUsings` from `src/Doelloos.Web/Doelloos.Web.csproj` (keep `OverrideHtmlAssetPlaceholders` and the package references); add it with `dotnet sln add src/Doelloos.Web` so it lands under solution folder `src` (FR-006, FR-007, FR-013, research R9)
+- [X] T023 [US4] Make the `https` profile in `src/Doelloos.Web/Properties/launchSettings.json` HTTPS only: set its `applicationUrl` to `https://localhost:7110`, because the Blazor dev server does not redirect HTTP (constitution: HTTPS only, research R9)
+- [X] T024 [US4] Replace the template text in `src/Doelloos.Web/Pages/Home.razor` with a minimal placeholder (app name and one sentence that it is under construction) and `<PageTitle>Doelloos</PageTitle>`; set `<title>` in `src/Doelloos.Web/wwwroot/index.html` to `Doelloos` (FR-007, FR-008)
+- [ ] T025 [US4] Verify: `dotnet build` (4 projects, 0 warnings), `dotnet test`, `dotnet reference list --project src/Doelloos.Web` (no project references, FR-014), `dotnet run --project src/Doelloos.Web --launch-profile https` and open `https://localhost:7110` (placeholder page, clean browser console), `dotnet publish src/Doelloos.Web -c Release` (succeeds), `git status --short` (no generated files); then update `README.md`: drop the Node.js prerequisite, replace the `web/` row with `src/Doelloos.Web`, and add a "Run the web app" section with the run and publish commands (FR-011, contracts/developer-commands.md → App commands)
 
 **Checkpoint**: all four user stories work on their own
 
@@ -117,9 +117,10 @@ verified on its own.
 
 **Purpose**: decision records and end-to-end validation
 
-- [ ] T026 [P] Write `docs/adr/0001-repository-structure.md` (Context / Decision / Consequences): the layout, the allowed dependency direction from data-model.md, PostgreSQL chosen but wiring deferred until the first persisted entity, frontend extras deferred (FR-012, research R5, R9, R12)
+- [ ] T026 [P] Write `docs/adr/0001-repository-structure.md` (Context / Decision / Consequences): the layout, the allowed dependency direction from data-model.md (including that `Doelloos.Web` never references `Doelloos.Domain`), PostgreSQL chosen but wiring deferred until the first persisted entity, app extras (PWA, translations, bUnit) deferred (FR-012, research R5, R9, R12)
 - [ ] T027 [P] Write `docs/adr/0002-minimal-apis.md` (Context / Decision / Consequences): Minimal APIs over Controllers, `MapGroup` per feature once there is more than one endpoint, built-in validation enabled by the first endpoint that accepts input (research R4, R12)
 - [ ] T028 Check for leftover old names with `git grep -i pijltjewerpen -- ':!specs'` and remove any match outside `specs/` (SC-004)
+- [ ] T030 [P] Write `docs/adr/0003-blazor-webassembly.md` (Context / Decision / Consequences): Blazor WebAssembly standalone replaces React + TypeScript (constitution v1.1.0), the reasons (learning goal, one language, one build, no Node.js), the rejected alternatives (React, Blazor Web App with server rendering), and the consequences (larger first download, no direct use of `Doelloos.Domain`, types shared through a contracts project later) (FR-012, research R9, R10)
 - [ ] T029 Run every step of `specs/001-repo-structure-setup/quickstart.md` on a fresh clone in a temporary folder, including `git status --short` showing no generated or OS/editor files (SC-001, SC-002, SC-005)
 
 ---
@@ -133,15 +134,15 @@ verified on its own.
 - **US1 (Phase 3)**: depends on Foundational
 - **US2 (Phase 4)**: depends on US1 (needs the guard test from T012)
 - **US3 (Phase 5)**: depends on Foundational only
-- **US4 (Phase 6)**: depends on Setup only (T002 for ignore rules); independent of all .NET work
+- **US4 (Phase 6)**: depends on Foundational (the solution from T009); independent of US1–US3
 - **Polish (Phase 7)**: depends on all stories
 
 ### Story completion order
 
 ```text
 Setup ─► Foundational ─► US1 ─► US2
-  │            └──────► US3
-  └──────────────────► US4
+               ├──────► US3
+               └──────► US4
                          all ─► Polish
 ```
 
@@ -150,22 +151,24 @@ Setup ─► Foundational ─► US1 ─► US2
 - T005 → T006 → T009 → T010 (same project files and solution)
 - T011 → T012 → T013 → T014
 - README tasks T015 → T021 → T025 touch the same file: run them in that order
+- T022 → T023 → T024 → T025 (same project)
+- T029 (quickstart on a fresh clone) runs last, after T030
 
 ## Parallel Opportunities
 
 - **Setup**: T002, T003, T004 together (different files)
 - **Foundational**: T007 and T008 alongside T005–T006 (different folders)
-- **Across stories**: once Foundational is done, US3 (T018–T020) can run alongside US1; US4 (T022–T024) can start right after Setup
-- **Polish**: T026 and T027 together
+- **Across stories**: once Foundational is done, US3 (T018–T020) can run alongside US1; US4 (T022–T025) can run alongside US1–US3
+- **Polish**: T026, T027 and T030 together (three ADR files)
 
 ### Parallel example
 
 ```text
 # After Phase 1:
 Developer A: T005 → T006 → T009 → T010 → T011 …   (backend)
-Developer B: T022 → T023 → T024                    (web/)
+Developer B: T022 → T023 → T024 → T025             (src/Doelloos.Web)
 # In Phase 7:
-T026 (ADR 0001) and T027 (ADR 0002) at the same time
+T026 (ADR 0001), T027 (ADR 0002) and T030 (ADR 0003) at the same time
 ```
 
 ## Implementation Strategy
@@ -178,6 +181,6 @@ T026 (ADR 0001) and T027 (ADR 0002) at the same time
 
 ### Incremental delivery
 
-1. MVP (US1) → US2 (isolation proven) → US3 (API runs) → US4 (web skeleton) → Polish
+1. MVP (US1) → US2 (isolation proven) → US3 (API runs) → US4 (Blazor app skeleton) → Polish
 2. Each story is a natural commit point; commit messages in English (constitution)
 3. Run `dotnet test` before every commit; the feature is done only when all tests pass and quickstart.md passes end to end
