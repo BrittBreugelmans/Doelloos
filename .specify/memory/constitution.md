@@ -8,6 +8,8 @@
 - `Doelloos.Domain` MUST NOT depend on ASP.NET Core, EF Core or the frontend.
 - The API exposes the game logic. The frontend MUST NOT calculate scores or apply game rules
   itself.
+- The frontend project MUST NOT reference `Doelloos.Domain`, even though both are C#; it
+  reaches game logic only through the API.
 - Each game rule MUST exist in exactly one place (single source of truth).
 
 **Rationale**: isolated rules can be tested without infrastructure, cannot drift between
@@ -58,7 +60,8 @@ the reasons behind decisions available after the conversation that produced them
 ## Technical Constraints
 
 - **Backend**: ASP.NET Core Web API on the current .NET LTS version.
-- **Frontend**: React with TypeScript.
+- **Frontend**: Blazor WebAssembly (standalone, C#) in `src/Doelloos.Web`, part of the root
+  solution. It talks to the API only over HTTPS.
 - **Data**: EF Core with PostgreSQL (Npgsql provider). Raw SQL built from string concatenation
   is forbidden; any raw SQL MUST be parameterized.
 - **Security**:
@@ -89,4 +92,4 @@ the reasons behind decisions available after the conversation that produced them
   and every code review verifies compliance. Violations are fixed or explicitly justified and
   recorded; unjustified complexity is rejected.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-15 | **Last Amended**: 2026-12-15
+**Version**: 1.1.0 | **Ratified**: 2026-12-15 | **Last Amended**: 2026-12-18

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Doelloos.Api/Doelloos.Api.csproj" />
+    <Project Path="src/Doelloos.Domain/Doelloos.Domain.csproj" />
+    <Project Path="src/Doelloos.Web/Doelloos.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Doelloos.Domain.Tests/Doelloos.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
