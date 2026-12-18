@@ -52,5 +52,3 @@ The app runs on https://localhost:7110 (HTTPS only). To create a production buil
   ```bash                                                                               
   dotnet publish src/Doelloos.Web -c Release                                            
   ```               
-
-The API listens on https://localhost:7252. HTTP requests to http://localhost:5043 are redirected to HTTPS.   
