@@ -117,11 +117,11 @@ verified on its own.
 
 **Purpose**: decision records and end-to-end validation
 
-- [ ] T026 [P] Write `docs/adr/0001-repository-structure.md` (Context / Decision / Consequences): the layout, the allowed dependency direction from data-model.md (including that `Doelloos.Web` never references `Doelloos.Domain`), PostgreSQL chosen but wiring deferred until the first persisted entity, app extras (PWA, translations, bUnit) deferred (FR-012, research R5, R9, R12)
-- [ ] T027 [P] Write `docs/adr/0002-minimal-apis.md` (Context / Decision / Consequences): Minimal APIs over Controllers, `MapGroup` per feature once there is more than one endpoint, built-in validation enabled by the first endpoint that accepts input (research R4, R12)
-- [ ] T028 Check for leftover old names with `git grep -i pijltjewerpen -- ':!specs'` and remove any match outside `specs/` (SC-004)
-- [ ] T030 [P] Write `docs/adr/0003-blazor-webassembly.md` (Context / Decision / Consequences): Blazor WebAssembly standalone replaces React + TypeScript (constitution v1.1.0), the reasons (learning goal, one language, one build, no Node.js), the rejected alternatives (React, Blazor Web App with server rendering), and the consequences (larger first download, no direct use of `Doelloos.Domain`, types shared through a contracts project later) (FR-012, research R9, R10)
-- [ ] T029 Run every step of `specs/001-repo-structure-setup/quickstart.md` on a fresh clone in a temporary folder, including `git status --short` showing no generated or OS/editor files (SC-001, SC-002, SC-005)
+- [X] T026 [P] Write `docs/adr/0001-repository-structure.md` (Context / Decision / Consequences): the layout, the allowed dependency direction from data-model.md (including that `Doelloos.Web` never references `Doelloos.Domain`), PostgreSQL chosen but wiring deferred until the first persisted entity, app extras (PWA, translations, bUnit) deferred (FR-012, research R5, R9, R12)
+- [X] T027 [P] Write `docs/adr/0002-minimal-apis.md` (Context / Decision / Consequences): Minimal APIs over Controllers, `MapGroup` per feature once there is more than one endpoint, built-in validation enabled by the first endpoint that accepts input (research R4, R12)
+- [X] T028 Check for leftover old names with `git grep -i pijltjewerpen -- ':!specs'` and remove any match outside `specs/` (SC-004)
+- [X] T030 [P] Write `docs/adr/0003-blazor-webassembly.md` (Context / Decision / Consequences): Blazor WebAssembly standalone replaces React + TypeScript (constitution v1.1.0), the reasons (learning goal, one language, one build, no Node.js), the rejected alternatives (React, Blazor Web App with server rendering), and the consequences (larger first download, no direct use of `Doelloos.Domain`, types shared through a contracts project later) (FR-012, research R9, R10)
+- [X] T029 Run every step of `specs/001-repo-structure-setup/quickstart.md` on a fresh clone in a temporary folder, including `git status --short` showing no generated or OS/editor files (SC-001, SC-002, SC-005)
 
 ---
 

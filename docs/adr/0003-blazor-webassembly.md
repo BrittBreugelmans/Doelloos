@@ -1,3 +1,8 @@
+# 0003. Blazor WebAssembly
+
+- **Status**: Accepted
+- **Date**: 2026-12-18
+
 ## Context
 - Het plan was React met Typescript 
 - Ik wil Blazor leren
