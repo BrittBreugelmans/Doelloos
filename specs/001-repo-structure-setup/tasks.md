@@ -60,11 +60,11 @@ verified on its own.
 
 **Independent Test**: fresh clone → `dotnet build` and `dotnet test` at the root succeed, with ≥ 1 passing test (quickstart.md §1)
 
-- [X] T011 [US1] Create xUnit v3 test project `tests/Doelloos.Domain.Tests/Doelloos.Domain.Tests.csproj` referencing `xunit.v3`, `xunit.runner.visualstudio` and `Microsoft.NET.Test.Sdk` (latest stable versions) and a project reference to `src/Doelloos.Domain` only; set `IsPackable` false and `OutputType` `Exe` as xUnit v3 requires (FR-005, research R7)
+- [X] T011 [US1] Create xUnit v3 test project `tests/Doelloos.Domain.Tests/Doelloos.Domain.Tests.csproj` referencing `xunit.v3`, `xunit.runner.visualstudio` and `Microsoft.NET.Test.Sdk` (latest stable versions) and a project reference to `src/Doelloos.Domain` only; set `IsPackable` false and `OutputType` `Exe` as xUnit v3 requires; add `"test": { "runner": "Microsoft.Testing.Platform" }` to `global.json`, which `dotnet test` needs on the .NET 10 SDK (FR-005, research R7)
 - [X] T012 [US1] Write test `DomainAssembly_ReferencesNoInfrastructureAssemblies` in `tests/Doelloos.Domain.Tests/DomainDependencyTests.cs`: load `typeof(DomainAssembly).Assembly`, assert none of `GetReferencedAssemblies()` has a name starting with `Microsoft.AspNetCore`, `Microsoft.EntityFrameworkCore` or `Npgsql` (FR-005, SC-003, research R8)
 - [X] T013 [US1] Add `tests/Doelloos.Domain.Tests` to `Doelloos.slnx` under solution folder `tests` (FR-006)
 - [X] T014 [US1] Run `dotnet build` and `dotnet test` at the root; fix until 3 projects build with 0 warnings and the test passes (contracts/developer-commands.md → Backend commands)
-- [ ] T015 [US1] Create root `README.md` with a short project description, prerequisites (.NET SDK 10.0.4xx, Node.js 24 LTS, `dotnet dev-certs https --trust`), the repository layout, and a "Build and test" section with `dotnet build` and `dotnet test` (FR-011)
+- [X] T015 [US1] Create root `README.md` with a short project description, prerequisites (.NET SDK 10.0.4xx, Node.js 24 LTS, `dotnet dev-certs https --trust`), the repository layout, and a "Build and test" section with `dotnet build` and `dotnet test` (FR-011)
 
 **Checkpoint**: MVP: the backend build-and-test loop works from a fresh clone
 
@@ -76,8 +76,8 @@ verified on its own.
 
 **Independent Test**: quickstart.md §2: `dotnet list … reference/package` output matches data-model.md, and the guard test fails when the rule is broken
 
-- [ ] T016 [US2] Verify the dependency table in data-model.md → Allowed dependencies with `dotnet list src/Doelloos.Domain reference`, `dotnet list src/Doelloos.Domain package`, `dotnet list src/Doelloos.Api reference` and `dotnet list tests/Doelloos.Domain.Tests reference`; fix any reference that breaks it
-- [ ] T017 [US2] Prove the guard works: temporarily add `<FrameworkReference Include="Microsoft.AspNetCore.App" />` to `src/Doelloos.Domain/Doelloos.Domain.csproj` plus one use of an ASP.NET Core type in `src/Doelloos.Domain/DomainAssembly.cs`, confirm `dotnet test` fails on `DomainAssembly_ReferencesNoInfrastructureAssemblies`, then revert both files and confirm it passes again (no change is committed)
+- [X] T016 [US2] Verify the dependency table in data-model.md → Allowed dependencies with `dotnet reference list --project src/Doelloos.Domain`, `dotnet package list --project src/Doelloos.Domain`, `dotnet reference list --project src/Doelloos.Api` and `dotnet reference list --project tests/Doelloos.Domain.Tests` (the older `dotnet list …` form is not available in SDK 10.0.4xx); fix any reference that breaks it
+- [X] T017 [US2] Prove the guard works: temporarily add `<FrameworkReference Include="Microsoft.AspNetCore.App" />` to `src/Doelloos.Domain/Doelloos.Domain.csproj` plus one use of an ASP.NET Core type in `src/Doelloos.Domain/DomainAssembly.cs`, confirm `dotnet test` fails on `DomainAssembly_ReferencesNoInfrastructureAssemblies`, then revert both files and confirm it passes again (no change is committed). The FrameworkReference alone does not fail the test: the compiler only records assemblies the code uses, so T016 covers the project file and the test covers the compiled assembly
 
 **Checkpoint**: Principle I is enforced on every test run
 

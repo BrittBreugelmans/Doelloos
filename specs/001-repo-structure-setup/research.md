@@ -77,6 +77,9 @@ User input for planning: "met Minimal APIs en PostgreSQL" (with Minimal APIs and
   `Microsoft.NET.Test.Sdk` so `dotnet test` and IDE test explorers both work).
 - **Rationale**: the constitution names xUnit; v3 is the actively developed major version
   and supports .NET 10.
+- **Note (found during implementation)**: `xunit.v3` 4.x runs on Microsoft.Testing.Platform.
+  On the .NET 10 SDK, `dotnet test` only works with it after `global.json` opts in with
+  `"test": { "runner": "Microsoft.Testing.Platform" }`.
 - **Alternatives considered**: xUnit v2 (maintenance only); NUnit/MSTest (not the constitution
   choice).
 
