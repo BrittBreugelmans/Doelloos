@@ -7,7 +7,6 @@ limited to these games, as this is a learning project in the first place.
 ## Prerequisites
 
 - [.NET SDK](https://dotnet.microsoft.com/download) 10.0.4xx (pinned in `global.json`)
-- [Node.js](https://nodejs.org/) 24 LTS (for the web app)
 - A trusted local HTTPS certificate:
 
   ```bash
@@ -21,7 +20,7 @@ limited to these games, as this is a learning project in the first place.
 | `src/Doelloos.Domain`         | Game rules, with no web or database dependencies |
 | `src/Doelloos.Api`            | ASP.NET Core Minimal API, uses the domain        |
 | `tests/Doelloos.Domain.Tests` | xUnit tests for the domain                       |
-| `web/`                        | React + TypeScript app (not created yet)         |
+| `src/Doelloos.Web`            | Blazor WebAssembly app                           |
 | `specs/`                      | Feature specifications and plans                 |
 
 ## Build and test
@@ -36,7 +35,8 @@ Run from the repository root:
 ## Run the API
 
 ```bash
-  dotnet run --project src/Doelloos.Api --launch-profile https
+  dotnet run --project src/Doelloos.Web --launch-profile https
+  dotnet publish src/Doelloos.Web -c Release
 ```
 
 The API listens on https://localhost:7252. HTTP requests to http://localhost:5043 are redirected to HTTPS.   
