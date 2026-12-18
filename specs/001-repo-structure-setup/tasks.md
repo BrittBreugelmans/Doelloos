@@ -89,10 +89,10 @@ verified on its own.
 
 **Independent Test**: quickstart.md §3: `GET https://localhost:7252/` returns 200, http redirects to https, settings files present
 
-- [ ] T018 [US3] Update `src/Doelloos.Api/Program.cs`: add `app.UseHsts()` outside Development and `app.UseHttpsRedirection()`, and keep the single Minimal API endpoint `GET /` returning a short fixed `text/plain` message (contracts/developer-commands.md → Service endpoint, research R4, R6)
-- [ ] T019 [US3] Confirm `src/Doelloos.Api/Properties/launchSettings.json`, `src/Doelloos.Api/appsettings.json` and `src/Doelloos.Api/appsettings.Development.json` are unchanged from before the move (`git diff -M --stat`) (FR-003, SC-004)
-- [ ] T020 [US3] Run `dotnet run --project src/Doelloos.Api --launch-profile https` and check the responses of `curl -i https://localhost:7252/` (200) and `curl -i http://localhost:5043/` (redirect to https)
-- [ ] T021 [US3] Add a "Run the API" section to `README.md` with the `dotnet run` command and the local HTTPS address (FR-011)
+- [X] T018 [US3] Update `src/Doelloos.Api/Program.cs`: add `app.UseHsts()` outside Development and `app.UseHttpsRedirection()`, and keep the single Minimal API endpoint `GET /` returning a short fixed `text/plain` message (contracts/developer-commands.md → Service endpoint, research R4, R6)
+- [X] T019 [US3] Confirm `src/Doelloos.Api/Properties/launchSettings.json`, `src/Doelloos.Api/appsettings.json` and `src/Doelloos.Api/appsettings.Development.json` are unchanged from before the move (`git diff -M --stat`) (FR-003, SC-004)
+- [X] T020 [US3] Run `dotnet run --project src/Doelloos.Api --launch-profile https` and check the responses of `curl -i https://localhost:7252/` (200) and `curl -i http://localhost:5043/` (redirect to https)
+- [X] T021 [US3] Add a "Run the API" section to `README.md` with the `dotnet run` command and the local HTTPS address (FR-011)
 
 **Checkpoint**: the API runs from its new location
 
