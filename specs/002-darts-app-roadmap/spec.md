@@ -30,6 +30,18 @@ This is an **umbrella specification** for the whole product. It has two jobs:
 This spec is not implemented directly. It is "done" when the roadmap and rules are agreed and
 the first phase spec can be written from it.
 
+## Clarifications
+
+### Session 2026-12-19
+
+- Q: Who may see which players, games and statistics, and is a login needed? → A: Everyone
+  logs in; all users with an account share one space and see all players, games and
+  statistics.
+- Q: Which statistics should be shown per player? → A: Games played, games won and win
+  percentage, per game type; more statistics can be added later.
+- Q: What must be done before friends may use the app (milestone M2)? → A: All three games:
+  phases 0–5, then phase 7 (login); statistics (phase 6) follow after M2.
+
 ## Roadmap
 
 ### Ordering principles
@@ -51,14 +63,18 @@ the first phase spec can be written from it.
 | 0 | `001-repo-structure-setup` | Foundation: layout, build and test loop | — |
 | 1 | `003-game-core-x01` | Game contract, dart and turn model, per-game settings, undo, 501/301 rules — proven by tests, no screens | 0 |
 | 2 | `004-play-x01` | Play 501/301 on one device end to end | 1 |
-| 3 | `005-players-and-history` | Saved players and stored finished games | 2, Q1 |
+| 3 | `005-players-and-history` | Saved players and stored finished games | 2 |
 | 4 | `006-around-the-world` | Second game, proves extensibility | 1, 2 |
 | 5 | `007-cut-throat` | Third game, most complex rules | 1, 2 |
-| 6 | `008-statistics` | Statistics on stored games | 3, Q2 |
-| 7 | `009-share-with-friends` | Friends can use the app; access model | 3, Q1 |
+| 6 | `008-statistics` | Statistics on stored games | 3 |
+| 7 | `009-share-with-friends` | Friends get an account and use the app | 3 |
 
 Phases 4 and 5 depend only on phases 1 and 2, so they can be done before, after or alongside
 phase 3. Spec numbers are indicative; the real number is assigned when the spec is created.
+
+**Build order**: 0 → 1 → 2 → 3 → 4 → 5 → 7 → 6. Phase 7 (share with friends) comes before
+phase 6 (statistics), because milestone M2 needs all three games and a login, but no
+statistics.
 
 #### Phase 1 — Game core and 501/301 rules
 
@@ -84,7 +100,8 @@ phase 3. Spec numbers are indicative; the real number is assigned when the spec 
 - **Delivers**: players created once and reused across sessions; finished games stored
   centrally with every dart, so statistics can later be derived; games are started by picking
   saved players.
-- **Open input**: the data-ownership decision (Q1) decides whose players and games these are.
+- **Access**: all players and games are shared by every user with an account (FR-070). The
+  login itself is built in phase 7; until then only the owner uses the app.
 - **Done when**: a player created on one device can be chosen on another device, and a finished
   game is still available after the app is reinstalled.
 
@@ -101,21 +118,23 @@ phase 3. Spec numbers are indicative; the real number is assigned when the spec 
 
 #### Phase 6 — Statistics
 
-- **Delivers**: the statistics chosen in FR-060, computed from stored games.
+- **Delivers**: per player and per game type the games played, games won and win percentage
+  (FR-060), computed from stored games.
 - **Done when**: every chosen statistic is shown per player and matches a manual count over a
   known set of test games.
 
 #### Phase 7 — Share with friends
 
-- **Delivers**: the app available online for friends, with the access model chosen in FR-070.
-- **Done when**: a friend who has never used the app can, from a link, install it and play a
-  game, and sees only the data the access model allows.
+- **Delivers**: the app available online for friends, with a login (FR-070).
+- **Done when**: a friend who has never used the app can, from a link, get an account, log in,
+  install the app, play a game and see the shared players and statistics; someone without an
+  account sees no data.
 
 ### Milestones
 
 - **M1 — Playable by me**: after phase 2.
-- **M2 — First version for friends**: [NEEDS CLARIFICATION: Q3 — which phases must be done
-  before friends get access (only 501/301, all three games, or including statistics)?]
+- **M2 — First version for friends**: after phases 0–5 and 7: all three games, saved players
+  and history, and a login. Statistics are not part of M2.
 - **M3 — Full scope of this spec**: after phases 0–7.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -269,9 +288,13 @@ Players look up their statistics across games.
 
 **Acceptance Scenarios**:
 
-1. **Given** stored finished games, **When** a player opens their statistics, **Then** they see
-   the statistics defined in FR-060, computed from those games.
-2. **Given** a game was abandoned, **When** statistics are computed, **Then** it is not counted.
+1. **Given** a player finished 4 games of 501 and won 1, **When** their statistics are opened,
+   **Then** 501 shows 4 played, 1 won and 25%.
+2. **Given** a Cut-throat game ended in a shared win, **When** statistics are computed, **Then**
+   it counts as a win for every player who shared it.
+3. **Given** a player has not finished any game of a game type, **When** their statistics are
+   opened, **Then** that game type shows 0 played and no win percentage.
+4. **Given** a game was abandoned, **When** statistics are computed, **Then** it is not counted.
 
 ---
 
@@ -279,17 +302,19 @@ Players look up their statistics across games.
 
 Friends install the app and use it for their own games.
 
-**Why this priority**: the sharing goal, which depends on the data-ownership decision.
+**Why this priority**: the sharing goal; it needs stored players and games first.
 
-**Independent Test**: a new user installs the app from a link and plays a game; they see only
-the data the access model (FR-070) allows.
+**Independent Test**: a new user gets an account, logs in and plays a game; they see the same
+players and statistics as everyone else. Without logging in, no data is shown.
 
 **Acceptance Scenarios**:
 
-1. **Given** a link to the app, **When** a friend opens it on their phone, **Then** they can
-   install it and start a game.
-2. **Given** the access model of FR-070, **When** a friend views players and statistics,
-   **Then** they see exactly the data that model allows and nothing more.
+1. **Given** a link to the app and an account, **When** a friend opens it on their phone and
+   logs in, **Then** they can install it and start a game.
+2. **Given** players and games were stored by someone else, **When** a friend logs in,
+   **Then** they see those players and statistics.
+3. **Given** someone is not logged in, **When** they open the app, **Then** they see no players,
+   games or statistics and cannot change any.
 
 ### Edge Cases
 
@@ -304,6 +329,8 @@ the data the access model (FR-070) allows.
 - Around the World: a double or triple near the end would jump past the bull (scenario 5).
 - A game is abandoned before it ends.
 - Network connection drops during a game (see Assumptions).
+- Two people create a player with the same name at the same time on different devices: only
+  one is stored, the other is refused as a duplicate (FR-013).
 - 6 or more players, or the same player twice, are offered for one game.
 
 ## Requirements *(mandatory)*
@@ -339,7 +366,7 @@ the data the access model (FR-070) allows.
 #### Players and storage
 
 - **FR-013**: Users MUST be able to create a player with a name; names MUST be unique
-  (case-insensitive) within the set of players a user can see.
+  (case-insensitive) across all players.
 - **FR-014**: Players MUST be stored centrally, not only on the device, and be available in
   later sessions and on other devices.
 - **FR-015**: Every finished game MUST be stored centrally with its game, settings, players,
@@ -391,13 +418,18 @@ the data the access model (FR-070) allows.
 
 #### Statistics and access
 
-- **FR-060**: The app MUST keep per-player statistics, computed from stored finished games:
-  [NEEDS CLARIFICATION: Q2 — which statistics?]
-- **FR-070**: Access to players, games and statistics MUST follow one access model:
-  [NEEDS CLARIFICATION: Q1 — who sees which data, and is a login needed?]
+- **FR-060**: The app MUST show per player and per game type (501, 301, Around the World,
+  Cut-throat): the number of finished games played, the number won, and the win percentage
+  (won ÷ played, rounded to a whole percent). A shared win counts as a win. Solo games do not
+  count. Statistics are computed from stored finished games; more can be added later because
+  every dart is stored (FR-015).
+- **FR-070**: Users MUST log in to see or change any data. All logged-in users share one space:
+  they see and can change the same players, games and statistics. Without logging in, no data
+  is accessible.
 
 ### Key Entities
 
+- **User**: someone who can log in; all users share the same data (FR-070).
 - **Player**: a person who plays; has a name; can take part in many games.
 - **Game type**: one of the available games (501, 301, Around the World, Cut-throat), with the
   settings it offers.
@@ -407,7 +439,8 @@ the data the access model (FR-070) allows.
 - **Turn**: up to 3 darts by one player within a game; may end in a bust.
 - **Dart**: one throw: segment and ring, bull ring, or miss.
 - **Result**: the winner(s) and final scores of a finished game.
-- **Statistic**: a figure per player derived from finished games (pending Q2).
+- **Statistic**: a figure per player and game type derived from finished games: played, won,
+  win percentage.
 
 ## Success Criteria *(mandatory)*
 
@@ -441,7 +474,8 @@ the data the access model (FR-070) allows.
 - **Wins end the game immediately**: in Around the World and 501/301 the first player to finish
   wins; the round is not completed for the remaining players.
 - **Solo games** (1 player) are allowed for 501/301 and Around the World as practice; Cut-throat
-  needs at least 2 players.
+  needs at least 2 players. Solo games are always "won", so they are left out of the
+  statistics (FR-060).
 - **Ties** in Cut-throat are shared wins; no tie-breaker.
 - **Connection**: an internet connection is assumed during play; full offline play is not in
   this scope and is a candidate for a later roadmap phase. A game in progress MUST nevertheless
@@ -449,6 +483,11 @@ the data the access model (FR-070) allows.
 - **One game at a time per device**; several games on different devices at the same time are
   fine, but one game is never shared live between devices.
 - **UI and interaction design** are decided separately; this spec fixes behaviour only.
+- **One shared space is a deliberate trade-off** (FR-070): every user with an account can see
+  and change all data, so accounts are only given to trusted friends. Separate groups can be
+  added in a later roadmap phase if needed.
+- **A user account is not a player**: an account is who logs in; a player is who throws. One
+  user can enter games for several players on one device.
 - **Technology** is fixed by the constitution and chosen per phase in its plan.
 
 ## Out of Scope
