@@ -92,6 +92,8 @@ statistics.
   English), accessible (WCAG 2.2 AA) and installable on phone and tablet (Principle IV). A game
   in progress survives closing and reopening the app.
 - **Not included**: saved players, history, other games.
+- **Dart input**: follows [docs/design/dart-input.md](../../docs/design/dart-input.md) (keypad
+  with digits, `2x`, `3x`, `B`, erase and confirm).
 - **Done when**: a full 501 game with 2 players can be played to a win on a phone, including a
   bust and an undo, without anyone calculating by hand.
 
