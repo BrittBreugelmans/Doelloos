@@ -129,6 +129,7 @@ namespace Doelloos.Domain.Tests.Darts
         [InlineData(0, Multiplier.Triple)]
         [InlineData(21, Multiplier.Single)]
         [InlineData(24, Multiplier.Single)]
+        [InlineData(5, (Multiplier)7)]
         public void TryCreate_ImpossibleDart_ReturnsFalse(int segment, Multiplier multiplier)
         {
             Assert.False(Dart.TryCreate(segment, multiplier, out _));

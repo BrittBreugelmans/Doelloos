@@ -33,7 +33,7 @@ comes before the code it tests: a test that does not compile yet counts as faili
 
 **Purpose**: Make sure the starting point is green. No new project or package is needed (plan: Structure Decision).
 
-- [ ] T001 Run `dotnet build` and `dotnet test` from the repository root on branch `003-game-core-x01` and confirm 0 warnings and the existing guard test in tests/Doelloos.Domain.Tests/DomainDependencyTests.cs passes
+- [x] T001 Run `dotnet build` and `dotnet test` from the repository root on branch `003-game-core-x01` and confirm 0 warnings and the existing guard test in tests/Doelloos.Domain.Tests/DomainDependencyTests.cs passes
 
 ---
 
@@ -43,13 +43,13 @@ comes before the code it tests: a test that does not compile yet counts as faili
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T002 Write tests in tests/Doelloos.Domain.Tests/Darts/DartTests.cs (namespace `Doelloos.Domain.Tests.Darts`), covering `data-model.md` `Dart.Segment`, `Dart.Multiplier`, `Dart.Value` and `Dart.IsDouble`: a `[Theory]` with `[MemberData]` over all 63 valid darts checking `Value` (SC-002); `IsDouble` true only for doubles 1–20 and `Dart.InnerBull` (FR-002); `Single/Double/Triple` with 0, 21 and 25 throw `ArgumentOutOfRangeException`; `TryCreate` returns `false` for triple bull, double and triple miss, and segments outside 0–20 and 25 (edge case "a dart that does not exist")
-- [ ] T003 [P] Create the `Multiplier` enum (Single = 1, Double = 2, Triple = 3) in src/Doelloos.Domain/Darts/Multiplier.cs
-- [ ] T004 Create the `Dart` readonly record struct with `BullSegment`, `Miss`, `OuterBull`, `InnerBull`, the `Single/Double/Triple` factories and `TryCreate` in src/Doelloos.Domain/Darts/Dart.cs, enforcing `data-model.md` `Dart.Segment` and `Dart.Multiplier` (the valid-combinations table) and computing `Dart.Value` and `Dart.IsDouble`; run `dotnet test --filter-namespace "Doelloos.Domain.Tests.Darts"` until green (depends on T003)
-- [ ] T005 [P] Create the `IGameRules<TState>` interface (`MinPlayers`, `Start`, `ApplyDart`) in src/Doelloos.Domain/Games/IGameRules.cs
-- [ ] T006 [P] Create `DartOutcome` and `DartResult<TState>` with the `Continue`, `Bust` and `Win` factories in src/Doelloos.Domain/Games/DartResult.cs
-- [ ] T007 [P] Create the `GameStatus` enum (InProgress, Finished, Closed, Abandoned) in src/Doelloos.Domain/Games/GameStatus.cs
-- [ ] T008 [P] Create `TurnStatus` (Open, Complete) and the `Turn` record (`data-model.md` `Turn.Player`, `Turn.Darts`, `Turn.Status`, `Turn.IsBust`) in src/Doelloos.Domain/Games/Turn.cs
+- [x] T002 Write tests in tests/Doelloos.Domain.Tests/Darts/DartTests.cs (namespace `Doelloos.Domain.Tests.Darts`), covering `data-model.md` `Dart.Segment`, `Dart.Multiplier`, `Dart.Value` and `Dart.IsDouble`: a `[Theory]` with `[MemberData]` over all 63 valid darts checking `Value` (SC-002); `IsDouble` true only for doubles 1–20 and `Dart.InnerBull` (FR-002); `Single/Double/Triple` with 0, 21 and 25 throw `ArgumentOutOfRangeException`; `TryCreate` returns `false` for triple bull, double and triple miss, and segments outside 0–20 and 25 (edge case "a dart that does not exist")
+- [x] T003 [P] Create the `Multiplier` enum (Single = 1, Double = 2, Triple = 3) in src/Doelloos.Domain/Darts/Multiplier.cs
+- [x] T004 Create the `Dart` readonly record struct with `BullSegment`, `Miss`, `OuterBull`, `InnerBull`, the `Single/Double/Triple` factories and `TryCreate` in src/Doelloos.Domain/Darts/Dart.cs, enforcing `data-model.md` `Dart.Segment` and `Dart.Multiplier` (the valid-combinations table) and computing `Dart.Value` and `Dart.IsDouble`; run `dotnet test --filter-namespace "Doelloos.Domain.Tests.Darts"` until green (depends on T003)
+- [x] T005 [P] Create the `IGameRules<TState>` interface (`MinPlayers`, `Start`, `ApplyDart`) in src/Doelloos.Domain/Games/IGameRules.cs
+- [x] T006 [P] Create `DartOutcome` and `DartResult<TState>` with the `Continue`, `Bust` and `Win` factories in src/Doelloos.Domain/Games/DartResult.cs
+- [x] T007 [P] Create the `GameStatus` enum (InProgress, Finished, Closed, Abandoned) in src/Doelloos.Domain/Games/GameStatus.cs
+- [x] T008 [P] Create `TurnStatus` (Open, Complete) and the `Turn` record (`data-model.md` `Turn.Player`, `Turn.Darts`, `Turn.Status`, `Turn.IsBust`) in src/Doelloos.Domain/Games/Turn.cs
 
 **Checkpoint**: `dotnet build` has 0 warnings and the dart tests pass; the contract types exist.
 
