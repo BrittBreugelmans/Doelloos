@@ -37,7 +37,7 @@ Valid combinations (63, SC-002):
 | Condition | Result |
 |-----------|--------|
 | `r − v < 0` | Bust |
-| double out and `r − v == 1` | Bust |
+| double out, `v > 0` and `r − v == 1` | Bust (a miss on 1 keeps the player on 1) |
 | `r − v == 0` and (no double out or `dart.IsDouble`) | Win, winner = this player |
 | `r − v == 0` otherwise | Bust |
 | otherwise | Continue with `r − v` |
