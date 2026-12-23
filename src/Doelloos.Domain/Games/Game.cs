@@ -7,6 +7,8 @@ public sealed class Game<TState>
     private const int DartsPerTurn = 3;
 
     private readonly List<List<Dart>> _turns = [[]];
+    private bool _closed;
+    private bool _abandoned;
 
     private Game(IGameRules<TState> rules, IReadOnlyList<string> names)
     {
@@ -23,7 +25,10 @@ public sealed class Game<TState>
     public IReadOnlyList<int> Winners { get; private set; } = [];
 
     public int CurrentPlayer => CurrentTurn.Player;
-    public GameStatus Status => Winners.Count > 0 ? GameStatus.Finished : GameStatus.InProgress;
+
+    public GameStatus Status => _abandoned ? GameStatus.Abandoned :
+        _closed ? GameStatus.Closed :
+        Winners.Count > 0 ? GameStatus.Finished : GameStatus.InProgress;
 
     public static Game<TState> Start(IGameRules<TState> rules, IReadOnlyList<string> playerNames) => new(rules, playerNames);
 
@@ -43,6 +48,18 @@ public sealed class Game<TState>
         if (CurrentTurn.Status == TurnStatus.Open) throw new InvalidOperationException("Turn is not complete");
         _turns.Add([]);
         Recalculate();
+    }
+
+    public void Close()
+    {
+        if (Status != GameStatus.Finished) throw new InvalidOperationException("Game is not finished");
+        _closed = true;
+    }
+
+    public void Abandon()
+    {
+        if (Status != GameStatus.InProgress) throw new InvalidOperationException("Game is not in progress");
+        _abandoned = true;
     }
 
     private void Recalculate()
