@@ -120,7 +120,8 @@ that layout so each story's tests are easy to find and filter.
   call `ApplyDart` directly; (3) `GameSetup`; (4) `Game<TState>` with play, confirmation and
   the US1 tests; (5) undo and correction with the US2 tests and SC-003; (6) the test-only game;
   (7) ADR 0004.
-- Write each test first and see it fail before writing the code (Principle III habit).
+- `Dart` and `X01Rules` were written test-first; from `Game<TState>` on, code comes first and its tests
+  directly after, in the same story (owner's choice, 2026-12-23). A bug fix still starts with a failing test.
 - `Game<TState>.Start` trims names; duplicates are checked on trimmed names, ignoring case.
 - A prototype of this design built with 0 warnings and passed its tests (research R3), so the
   contract in [contracts/domain-api.md](./contracts/domain-api.md) is known to compile.

@@ -10,8 +10,9 @@ description: "Task list for spec 003: game core and 501/301 rules"
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/domain-api.md, quickstart.md
 
 **Tests**: Requested. FR-018 and constitution Principle III require every acceptance scenario to be one
-automated check, and the plan asks to write each test first and see it fail. In every phase the test task
-comes before the code it tests: a test that does not compile yet counts as failing.
+automated check. Phases 1 and 2 and T009 were done test-first. From T010 on (decision 2026-12-23) the code
+comes first and its tests directly after, in the same story and before its checkpoint; the task IDs stay
+the same, so each story lists its order. A bug fix still starts with a failing test (Principle III).
 
 **Organization**: Tasks are grouped by user story so each story can be built and tested on its own.
 
@@ -63,7 +64,7 @@ comes before the code it tests: a test that does not compile yet counts as faili
 
 ### Tests for User Story 1 ⚠️
 
-> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+> **Order**: T009 (done test-first), T012–T014 (done), T010, T015, T016, then T011
 
 - [x] T009 [P] [US1] Write tests that call `X01Rules.ApplyDart` directly in tests/Doelloos.Domain.Tests/Games/X01/X01RulesTests.cs (namespace `Doelloos.Domain.Tests.Games.X01`; a small addition to the plan's test tree, so the rules are proven before `Game` exists): one test per row of the `X01Rules.ApplyDart` table in data-model.md, `Start` gives every player the start score, a player on 1 with double out busts on every scoring dart and stays on 1 with a miss, and `X01Settings` with a start score other than 501 or 301 throws `ArgumentOutOfRangeException`
 - [ ] T010 [US1] Create the test helper in tests/Doelloos.Domain.Tests/Games/X01/X01GameHelper.cs: start an `X01Rules` game from settings and names, throw a list of darts and confirm each turn as soon as it is complete, with an option to leave the last turn unconfirmed (used again by US2 and SC-003)
@@ -74,7 +75,7 @@ comes before the code it tests: a test that does not compile yet counts as faili
 - [x] T012 [P] [US1] Create the `X01Settings` record in src/Doelloos.Domain/Games/X01/X01Settings.cs, enforcing `data-model.md` `X01Settings.StartScore` (narrowed by the contract's Refusals table: anything other than 501 or 301 throws `ArgumentOutOfRangeException`) and `X01Settings.DoubleOut`
 - [x] T013 [P] [US1] Create the `X01State` record with `data-model.md` `X01State.RemainingScores` (`ImmutableArray<int>`, one per player) in src/Doelloos.Domain/Games/X01/X01State.cs
 - [x] T014 [US1] Implement `X01Rules` (`MinPlayers` = 1, `Start`, `ApplyDart` per the data-model.md table) in src/Doelloos.Domain/Games/X01/X01Rules.cs; T009 goes green (depends on T012, T013)
-- [ ] T015 [US1] Implement `Game<TState>` in src/Doelloos.Domain/Games/Game.cs: `Start` storing `data-model.md` `Game.Rules` and `Game.Players` (setup validation follows in US3), the stored list of turns and one `Recalculate` replay that computes `Game.State`, `Game.CurrentPlayer`, `Game.CurrentTurn`, `Game.Status` and `Game.Winners` (research R3: on a bust the state goes back to the start of the turn; on a win the game is finished), plus `Throw` and `ConfirmTurn` with the refusals from the contract (FR-003, FR-004, FR-011)
+- [x] T015 [US1] Implement `Game<TState>` in src/Doelloos.Domain/Games/Game.cs: `Start` storing `data-model.md` `Game.Rules` and `Game.Players` (setup validation follows in US3), the stored list of turns and one `Recalculate` replay that computes `Game.State`, `Game.CurrentPlayer`, `Game.CurrentTurn`, `Game.Status` and `Game.Winners` (research R3: on a bust the state goes back to the start of the turn; on a win the game is finished), plus `Throw` and `ConfirmTurn` with the refusals from the contract (FR-003, FR-004, FR-011)
 - [ ] T016 [US1] Add `Close` (only when `Finished`) and `Abandon` (only when `InProgress`) to src/Doelloos.Domain/Games/Game.cs so that no action changes a `Closed` or `Abandoned` game (FR-012, FR-013, data-model.md "Game" state transitions); T011 goes green
 
 **Checkpoint**: A full 501 or 301 game can be played dart by dart through `Game<X01State>`; US1 tests pass.
@@ -88,6 +89,8 @@ comes before the code it tests: a test that does not compile yet counts as faili
 **Independent Test**: `dotnet test --filter-class "*UndoTests" --filter-class "*CorrectionTests"`: scenarios 1–11 of User Story 2 and SC-003 pass.
 
 ### Tests for User Story 2 ⚠️
+
+> **Order**: T019, T020, then T017, T018 and T021
 
 - [ ] T017 [P] [US2] Write tests in tests/Doelloos.Domain.Tests/Games/UndoTests.cs (namespace `Doelloos.Domain.Tests.Games`): one test per User Story 2 scenario 1–7 and 11, the edge case "undo back to before the very first dart gives the starting game", and SC-003 as a `[Theory]` over at least 3 complete games (one with a bust, one ending in a win) that for every *k* compares "all darts, then *k* undos" with "only the first darts" via X01GameHelper.cs. Compare `State.RemainingScores`, `CurrentPlayer`, `CurrentTurn` (player, darts, status, bust), `Status` and `Winners` value by value: records that hold an `ImmutableArray` or a list compare by reference, so `Assert.Equal` on the whole record is not enough
 - [ ] T018 [P] [US2] Write tests in tests/Doelloos.Domain.Tests/Games/CorrectionTests.cs: one test per User Story 2 scenario 8–10, plus the edge cases "correcting a winning dart into a non-winning one puts the game back in progress", "a dart of the game-ending turn can be corrected until the game is closed", "correcting after Close or Abandon is refused" and "an index outside the current turn is refused" (FR-019, contract Refusals)
@@ -109,6 +112,8 @@ comes before the code it tests: a test that does not compile yet counts as faili
 **Independent Test**: `dotnet test --filter-class "*GameSetupTests"`: scenarios 1–7 of User Story 3 pass.
 
 ### Tests for User Story 3 ⚠️
+
+> **Order**: T023, T024, then T022
 
 - [ ] T022 [US3] Write tests in tests/Doelloos.Domain.Tests/Games/GameSetupTests.cs: one test per User Story 3 scenario 1–7 (`GameSetup.Validate` returns the right `SetupError`s and `Game.Start` throws `ArgumentException`; scenario 6 shows that `Game.Rules` and its `X01Settings` have no way to change after the start and that a changed copy of the settings does not affect the running game), plus "names are trimmed" and "Jan" vs " jan " counting as a duplicate
 
@@ -159,7 +164,7 @@ comes before the code it tests: a test that does not compile yet counts as faili
 
 ### Within Each User Story
 
-- Tests first, and see them fail (a compile error counts)
+- Code first, then its tests in the same story (from T010 on); a bug fix starts with a failing test
 - Value types (`X01Settings`, `X01State`) before `X01Rules`; `X01Rules` before `Game`
 - Commit after each green checkpoint
 
