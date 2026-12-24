@@ -115,12 +115,12 @@ the same, so each story lists its order. A bug fix still starts with a failing t
 
 > **Order**: T023, T024, then T022
 
-- [ ] T022 [US3] Write tests in tests/Doelloos.Domain.Tests/Games/GameSetupTests.cs: one test per User Story 3 scenario 1–7 (`GameSetup.Validate` returns the right `SetupError`s and `Game.Start` throws `ArgumentException`; scenario 6 shows that `Game.Rules` and its `X01Settings` have no way to change after the start and that a changed copy of the settings does not affect the running game), plus "names are trimmed" and "Jan" vs " jan " counting as a duplicate
+- [x] T022 [US3] Write tests in tests/Doelloos.Domain.Tests/Games/GameSetupTests.cs: one test per User Story 3 scenario 1–7 (`GameSetup.Validate` returns the right `SetupError`s and `Game.Start` throws `ArgumentException`; scenario 6 shows that `Game.Rules` and its `X01Settings` have no way to change after the start and that a changed copy of the settings does not affect the running game), plus "names are trimmed" and "Jan" vs " jan " counting as a duplicate
 
 ### Implementation for User Story 3
 
-- [ ] T023 [US3] Create `SetupError` and `GameSetup` (`MaxPlayers` = 5, `Validate(playerNames, minPlayers)`) in src/Doelloos.Domain/Games/GameSetup.cs, enforcing `data-model.md` `Game.Players` (1–5, at least `MinPlayers`, non-empty, unique ignoring case on trimmed names)
-- [ ] T024 [US3] Make `Game<TState>.Start` in src/Doelloos.Domain/Games/Game.cs trim the names, call `GameSetup.Validate` with `Rules.MinPlayers` and throw `ArgumentException` listing the errors (FR-005 – FR-008); T022 goes green and the US1/US2 tests stay green
+- [x] T023 [US3] Create `SetupError` and `GameSetup` (`MaxPlayers` = 5, `Validate(playerNames, minPlayers)`) in src/Doelloos.Domain/Games/GameSetup.cs, enforcing `data-model.md` `Game.Players` (1–5, at least `MinPlayers`, non-empty, unique ignoring case on trimmed names)
+- [x] T024 [US3] Make `Game<TState>.Start` in src/Doelloos.Domain/Games/Game.cs trim the names, call `GameSetup.Validate` with `Rules.MinPlayers` and throw `ArgumentException` listing the errors (FR-005 – FR-008); T022 goes green and the US1/US2 tests stay green
 
 **Checkpoint**: Every game starts from a valid setup; US1–US3 pass.
 

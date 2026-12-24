@@ -30,7 +30,15 @@ public sealed class Game<TState>
         _closed ? GameStatus.Closed :
         Winners.Count > 0 ? GameStatus.Finished : GameStatus.InProgress;
 
-    public static Game<TState> Start(IGameRules<TState> rules, IReadOnlyList<string> playerNames) => new(rules, playerNames);
+    public static Game<TState> Start(IGameRules<TState> rules, IReadOnlyList<string> playerNames)
+    {
+        var errors = GameSetup.Validate(playerNames, rules.MinPlayers);
+        if (errors.Count > 0)
+            throw new ArgumentException($"Invalid game setup: {string.Join(", ", errors)}", nameof(playerNames));
+
+        var names = playerNames.Select(name => name.Trim()).ToList();
+        return new(rules, names);
+    }
 
     public void Throw(Dart dart)
     {
