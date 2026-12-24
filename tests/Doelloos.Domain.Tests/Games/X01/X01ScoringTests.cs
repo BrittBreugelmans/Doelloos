@@ -264,4 +264,59 @@ public class X01ScoringTests
         Assert.Throws<InvalidOperationException>(() => game.Close());
         Assert.Equal(GameStatus.InProgress, game.Status);
     }
+
+    // SC-004: a complete 2-player 501 game with double out, one bust and one undo.
+    //
+    // Hand calculation (Anna | Bob):
+    //  1  Anna  T20 T20 T20         501 - 180       = 321
+    //  2  Bob   T20 T20 T20         501 - 180       = 321
+    //  3  Anna  T20 T20 T20         321 - 180       = 141
+    //  4  Bob   T20 T19 T18         321 - 171       = 150
+    //  5  Anna  T20 T19, S20 entered by mistake and undone, then S4
+    //                               141 - 60 - 57 - 4 = 20
+    //  6  Bob   T20 T18 S20         150 - 134       = 16
+    //  7  Anna  S20                 20 - 20 = 0, not a double: bust, back to 20
+    //  8  Bob   S8 S4 S2            16 - 14         = 2
+    //  9  Anna  D10                 20 - 20 = 0 with a double: Anna wins
+    //
+    // Final scores: Anna 0, Bob 2. Winner: Anna.
+    [Fact]
+    public void FiveOhOne_TwoPlayersWithBustAndUndo_MatchesHandCalculation()
+    {
+        var game = X01GameHelper.Start(501, doubleOut: true, "Anna", "Bob");
+
+        X01GameHelper.ThrowAll(game,
+            Dart.Triple(20), Dart.Triple(20), Dart.Triple(20),   // 1 Anna
+            Dart.Triple(20), Dart.Triple(20), Dart.Triple(20),   // 2 Bob
+            Dart.Triple(20), Dart.Triple(20), Dart.Triple(20),   // 3 Anna
+            Dart.Triple(20), Dart.Triple(19), Dart.Triple(18));  // 4 Bob
+        Assert.Equal([141, 150], game.State.RemainingScores);
+
+        // 5 Anna: a wrong third dart is undone and entered again.
+        game.Throw(Dart.Triple(20));
+        game.Throw(Dart.Triple(19));
+        game.Throw(Dart.Single(20));
+        game.Undo();
+        game.Throw(Dart.Single(4));
+        game.ConfirmTurn();
+        Assert.Equal([20, 150], game.State.RemainingScores);
+
+        X01GameHelper.ThrowAll(game,
+            Dart.Triple(20), Dart.Triple(18), Dart.Single(20));  // 6 Bob
+
+        // 7 Anna: bust on the first dart.
+        game.Throw(Dart.Single(20));
+        Assert.True(game.CurrentTurn.IsBust);
+        game.ConfirmTurn();
+        Assert.Equal([20, 16], game.State.RemainingScores);
+
+        X01GameHelper.ThrowAll(game,
+            Dart.Single(8), Dart.Single(4), Dart.Single(2));     // 8 Bob
+
+        game.Throw(Dart.Double(10));                              // 9 Anna
+
+        Assert.Equal([0, 2], game.State.RemainingScores);
+        Assert.Equal(GameStatus.Finished, game.Status);
+        Assert.Equal([0], game.Winners);
+    }
 }

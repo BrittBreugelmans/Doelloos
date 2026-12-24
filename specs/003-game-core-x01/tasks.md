@@ -93,13 +93,13 @@ the same, so each story lists its order. A bug fix still starts with a failing t
 > **Order**: T019, T020, then T017, T018 and T021
 
 - [x] T017 [P] [US2] Write tests in tests/Doelloos.Domain.Tests/Games/UndoTests.cs (namespace `Doelloos.Domain.Tests.Games`): one test per User Story 2 scenario 1–7 and 11, the edge case "undo back to before the very first dart gives the starting game", and SC-003 as a `[Theory]` over at least 3 complete games (one with a bust, one ending in a win) that for every *k* compares "all darts, then *k* undos" with "only the first darts" via X01GameHelper.cs. Compare `State.RemainingScores`, `CurrentPlayer`, `CurrentTurn` (player, darts, status, bust), `Status` and `Winners` value by value: records that hold an `ImmutableArray` or a list compare by reference, so `Assert.Equal` on the whole record is not enough
-- [ ] T018 [P] [US2] Write tests in tests/Doelloos.Domain.Tests/Games/CorrectionTests.cs: one test per User Story 2 scenario 8–10, plus the edge cases "correcting a winning dart into a non-winning one puts the game back in progress", "a dart of the game-ending turn can be corrected until the game is closed", "correcting after Close or Abandon is refused" and "an index outside the current turn is refused" (FR-019, contract Refusals)
+- [x] T018 [P] [US2] Write tests in tests/Doelloos.Domain.Tests/Games/CorrectionTests.cs: one test per User Story 2 scenario 8–10, plus the edge cases "correcting a winning dart into a non-winning one puts the game back in progress", "a dart of the game-ending turn can be corrected until the game is closed", "correcting after Close or Abandon is refused" and "an index outside the current turn is refused" (FR-019, contract Refusals)
 
 ### Implementation for User Story 2
 
 - [x] T019 [US2] Implement `Undo` in src/Doelloos.Domain/Games/Game.cs: remove an empty last turn (which also removes the confirmation of the turn before it), then remove the last dart and recalculate; no-op with no darts or in a `Closed` or `Abandoned` game (FR-014, FR-015); T017 goes green
 - [x] T020 [US2] Implement `CorrectDart(index, dart)` in src/Doelloos.Domain/Games/Game.cs: replace the dart in the current, unconfirmed turn and recalculate, letting the replay drop the darts after a bust or a win (FR-019); T018 goes green
-- [ ] T021 [US2] Add the SC-004 test to tests/Doelloos.Domain.Tests/Games/X01/X01ScoringTests.cs: a complete 2-player 501 game with double out, at least one bust and one undo, whose final scores and winner match a hand calculation written in the test as a comment
+- [x] T021 [US2] Add the SC-004 test to tests/Doelloos.Domain.Tests/Games/X01/X01ScoringTests.cs: a complete 2-player 501 game with double out, at least one bust and one undo, whose final scores and winner match a hand calculation written in the test as a comment
 
 **Checkpoint**: US1 and US2 both pass; mistakes can be undone or corrected at every point of a game.
 
