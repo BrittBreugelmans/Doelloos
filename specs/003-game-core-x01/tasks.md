@@ -132,9 +132,9 @@ the same, so each story lists its order. A bug fix still starts with a failing t
 
 **Independent Test**: `dotnet test --filter-namespace "Doelloos.Domain.Tests.Games.TestGames"` passes, and the X01 folders are unchanged by this phase.
 
-- [ ] T025 [P] [US4] Create the test-only game `FirstToHundredRules : IGameRules<...>` in tests/Doelloos.Domain.Tests/Games/TestGames/FirstToHundredRules.cs: every dart adds its value to the player's total, no busts, the first player to reach 100 or more wins
-- [ ] T026 [US4] Write tests in tests/Doelloos.Domain.Tests/Games/TestGames/ExtensibilityTests.cs: User Story 4 scenario 1 (darts, a confirmed turn change, an undo and a win behave as in 501/301) and scenario 2 (the X01 tests run unchanged); no file in src/Doelloos.Domain/Games/X01 or tests/Doelloos.Domain.Tests/Games/X01 is touched (depends on T025)
-- [ ] T027 [US4] Run quickstart.md step 4 (`git diff --stat` on the X01 folders since the US1/US2 commits) and confirm SC-005: 0 changes caused by the test-only game
+- [x] T025 [P] [US4] Create the test-only game `FirstToHundredRules : IGameRules<...>` in tests/Doelloos.Domain.Tests/Games/TestGames/FirstToHundredRules.cs: every dart adds its value to the player's total, no busts, the first player to reach 100 or more wins
+- [x] T026 [US4] Write tests in tests/Doelloos.Domain.Tests/Games/TestGames/ExtensibilityTests.cs: User Story 4 scenario 1 (darts, a confirmed turn change, an undo and a win behave as in 501/301) and scenario 2 (the X01 tests run unchanged); no file in src/Doelloos.Domain/Games/X01 or tests/Doelloos.Domain.Tests/Games/X01 is touched (depends on T025)
+- [x] T027 [US4] Run quickstart.md step 4 (`git diff --stat` on the X01 folders since the US1/US2 commits) and confirm SC-005: 0 changes caused by the test-only game
 
 **Checkpoint**: All four user stories pass independently.
 
