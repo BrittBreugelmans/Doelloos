@@ -153,4 +153,66 @@ public class UndoTests
         Assert.Empty(game.CurrentTurn.Darts);
         Assert.Equal(GameStatus.InProgress, game.Status);
     }
+
+    // SC-003: complete games for the replay comparison below.
+    private static readonly Dictionary<string, (string[] Players, Dart[] Darts)> Games = new()
+    {
+        ["SoloWithWin"] = (["Anna"],
+        [
+            Dart.Triple(20), Dart.Triple(20), Dart.Triple(20),
+            Dart.Triple(20), Dart.Single(20), Dart.Single(1),
+            Dart.Double(20),
+        ]),
+        ["TwoPlayersWithBustAndWin"] = (["Anna", "Bob"],
+        [
+            Dart.Triple(20), Dart.Triple(20), Dart.Triple(20),
+            Dart.Single(1), Dart.Single(1), Dart.Single(1),
+            Dart.Triple(20), Dart.Triple(20),
+            Dart.Single(5), Dart.Single(5), Dart.Single(5),
+            Dart.Triple(20), Dart.Single(20), Dart.Single(1),
+            Dart.Miss, Dart.Miss, Dart.Miss,
+            Dart.Double(20),
+        ]),
+        ["ThreePlayersUnfinished"] = (["Anna", "Bob", "Cas"],
+        [
+            Dart.Triple(20), Dart.Single(1), Dart.Single(1),
+            Dart.Single(20), Dart.Single(20), Dart.Single(20),
+            Dart.Triple(19), Dart.Triple(19), Dart.Triple(19),
+            Dart.Single(1), Dart.Single(2),
+        ]),
+    };
+
+    [Theory]
+    [InlineData("SoloWithWin")]
+    [InlineData("TwoPlayersWithBustAndWin")]
+    [InlineData("ThreePlayersUnfinished")]
+    public void Undo_KTimes_EqualsGameWithoutLastKDarts(string name)
+    {
+        var (players, darts) = Games[name];
+
+        for (var k = 0; k <= darts.Length; k++)
+        {
+            var undone = X01GameHelper.Start(301, doubleOut: true, players);
+            X01GameHelper.ThrowAll(undone, darts);
+            for (var i = 0; i < k; i++)
+                undone.Undo();
+
+            var expected = X01GameHelper.Start(301, doubleOut: true, players);
+            X01GameHelper.ThrowAll(expected, darts[..^k]);
+
+            AssertSameGame(expected, undone);
+        }
+    }
+
+    // Compare value by value: X01State holds an ImmutableArray, which compares by reference.
+    private static void AssertSameGame(Game<X01State> expected, Game<X01State> actual)
+    {
+        Assert.Equal<int>(expected.State.RemainingScores, actual.State.RemainingScores);
+        Assert.Equal(expected.CurrentPlayer, actual.CurrentPlayer);
+        Assert.Equal(expected.CurrentTurn.Darts, actual.CurrentTurn.Darts);
+        Assert.Equal(expected.CurrentTurn.Status, actual.CurrentTurn.Status);
+        Assert.Equal(expected.CurrentTurn.IsBust, actual.CurrentTurn.IsBust);
+        Assert.Equal(expected.Status, actual.Status);
+        Assert.Equal(expected.Winners, actual.Winners);
+    }
 }
