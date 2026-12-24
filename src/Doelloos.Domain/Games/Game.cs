@@ -77,6 +77,17 @@ public sealed class Game<TState>
         Recalculate();
     }
 
+    public void CorrectDart(int index, Dart dart)
+    {
+        if (Status is GameStatus.Abandoned or GameStatus.Closed) throw new InvalidOperationException("Game is abandoned or closed");
+
+        if (index < 0 || index >= _turns[^1].Count) throw new InvalidOperationException("Only a dart of the current, unconfirmed turn can be corrected");
+
+        _turns[^1][index] = dart;
+
+        Recalculate();
+    }
+
     private void Recalculate()
     {
         var state = Rules.Start(Players.Count);

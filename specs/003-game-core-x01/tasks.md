@@ -97,8 +97,8 @@ the same, so each story lists its order. A bug fix still starts with a failing t
 
 ### Implementation for User Story 2
 
-- [ ] T019 [US2] Implement `Undo` in src/Doelloos.Domain/Games/Game.cs: remove an empty last turn (which also removes the confirmation of the turn before it), then remove the last dart and recalculate; no-op with no darts or in a `Closed` or `Abandoned` game (FR-014, FR-015); T017 goes green
-- [ ] T020 [US2] Implement `CorrectDart(index, dart)` in src/Doelloos.Domain/Games/Game.cs: replace the dart in the current, unconfirmed turn and recalculate, letting the replay drop the darts after a bust or a win (FR-019); T018 goes green
+- [x] T019 [US2] Implement `Undo` in src/Doelloos.Domain/Games/Game.cs: remove an empty last turn (which also removes the confirmation of the turn before it), then remove the last dart and recalculate; no-op with no darts or in a `Closed` or `Abandoned` game (FR-014, FR-015); T017 goes green
+- [x] T020 [US2] Implement `CorrectDart(index, dart)` in src/Doelloos.Domain/Games/Game.cs: replace the dart in the current, unconfirmed turn and recalculate, letting the replay drop the darts after a bust or a win (FR-019); T018 goes green
 - [ ] T021 [US2] Add the SC-004 test to tests/Doelloos.Domain.Tests/Games/X01/X01ScoringTests.cs: a complete 2-player 501 game with double out, at least one bust and one undo, whose final scores and winner match a hand calculation written in the test as a comment
 
 **Checkpoint**: US1 and US2 both pass; mistakes can be undone or corrected at every point of a game.
