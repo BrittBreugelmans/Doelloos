@@ -62,6 +62,21 @@ public sealed class Game<TState>
         _abandoned = true;
     }
 
+    public void Undo()
+    {
+        if (Status is GameStatus.Abandoned or GameStatus.Closed) return;
+
+        if (_turns[^1].Count == 0 && _turns.Count > 1)
+        {
+            _turns.RemoveAt(_turns.Count - 1);
+        }
+
+        if (_turns[^1].Count == 0) return;
+
+        _turns[^1].RemoveAt(_turns[^1].Count - 1);
+        Recalculate();
+    }
+
     private void Recalculate()
     {
         var state = Rules.Start(Players.Count);
