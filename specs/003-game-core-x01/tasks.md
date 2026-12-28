@@ -144,8 +144,8 @@ the same, so each story lists its order. A bug fix still starts with a failing t
 
 **Purpose**: Record the design decisions and validate the whole feature.
 
-- [ ] T028 [P] Write docs/adr/0004-game-contract-and-replay.md from docs/adr/template_ADR.md, in Dutch bullet points like ADRs 0001–0003: the generic `IGameRules<TState>` contract (research R2) and replay-based undo and correction (research R3, R9)
-- [ ] T029 Check SC-001: every acceptance scenario of spec.md (US1 1–12, US2 1–11, US3 1–7, US4 1–2) maps to exactly one test whose name matches it; add or rename tests where needed in tests/Doelloos.Domain.Tests/
+- [x] T028 [P] Write docs/adr/0004-game-contract-and-replay.md from docs/adr/template_ADR.md, in Dutch bullet points like ADRs 0001–0003: the generic `IGameRules<TState>` contract (research R2) and replay-based undo and correction (research R3, R9)
+- [x] T029 Check SC-001: every acceptance scenario of spec.md (US1 1–12, US2 1–11, US3 1–7, US4 1–2) maps to exactly one test whose name matches it; add or rename tests where needed in tests/Doelloos.Domain.Tests/
 - [ ] T030 Run quickstart.md steps 1–3 from the repository root: `dotnet build` with 0 warnings, `dotnet test` all green in under 10 seconds, each per-story filter command, and `dotnet reference list` / `dotnet package list` for src/Doelloos.Domain showing nothing (Principle I)
 
 ---

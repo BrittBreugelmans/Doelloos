@@ -38,23 +38,7 @@ public class X01ScoringTests
     }
 
     [Fact]
-    public void DoubleOut_OnFortyWithTwoSingleTwenties_Busts()
-    {
-        var game = X01GameHelper.Start(301, doubleOut: true, "Anna");
-        X01GameHelper.ThrowAll(game,
-            Dart.Triple(20), Dart.Triple(20), Dart.Triple(20),
-            Dart.Triple(20), Dart.Single(20), Dart.Single(1));
-
-        game.Throw(Dart.Single(20));
-        game.Throw(Dart.Single(20));
-
-        Assert.Equal(40, game.State.RemainingScores[0]);
-        Assert.True(game.CurrentTurn.IsBust);
-        Assert.Equal(TurnStatus.Complete, game.CurrentTurn.Status);
-    }
-
-    [Fact]
-    public void DoubleOut_OnFortyWith2SingleTwenties2Players_Busts()
+    public void DoubleOut_OnFortyWithTwoSingleTwenties_BustsAndPassesTurn()
     {
         var game = X01GameHelper.Start(301, doubleOut: true, ["Anna", "Bob"]);
 
@@ -94,7 +78,7 @@ public class X01ScoringTests
     }
 
     [Fact]
-    public void DoubleOut_OnTenWithSingle20_Busts()
+    public void DoubleOut_OnTenWithSingleTwenty_Busts()
     {
         var game = X01GameHelper.Start(301, doubleOut: true, "Anna");
         X01GameHelper.ThrowAll(game,
