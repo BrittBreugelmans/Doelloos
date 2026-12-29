@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doelloos — Play 501</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#690005",
+            "tertiary": "#ffb5ab",
+            "inverse-on-surface": "#283044",
+            "error-container": "#93000a",
+            "primary": "#4be277",
+            "surface": "#0b1326",
+            "on-tertiary": "#60130d",
+            "on-secondary-fixed": "#410004",
+            "on-error-container": "#ffdad6",
+            "surface-container": "#171f33",
+            "on-tertiary-container": "#76231b",
+            "on-tertiary-fixed": "#410001",
+            "on-secondary": "#68000a",
+            "outline-variant": "#3d4a3d",
+            "outline": "#869585",
+            "tertiary-fixed": "#ffdad5",
+            "tertiary-fixed-dim": "#ffb4a9",
+            "tertiary-container": "#ff8b7c",
+            "on-primary-container": "#004b1e",
+            "on-secondary-container": "#ffaea8",
+            "surface-container-lowest": "#060e20",
+            "primary-container": "#22c55e",
+            "on-tertiary-fixed-variant": "#7f2a21",
+            "primary-fixed-dim": "#4ae176",
+            "background": "#0b1326",
+            "on-primary": "#003915",
+            "surface-bright": "#31394d",
+            "error": "#ffb4ab",
+            "secondary-fixed": "#ffdad7",
+            "inverse-primary": "#006e2f",
+            "surface-container-high": "#222a3d",
+            "on-surface": "#dae2fd",
+            "surface-dim": "#0b1326",
+            "on-primary-fixed-variant": "#005321",
+            "on-primary-fixed": "#002109",
+            "on-background": "#dae2fd",
+            "primary-fixed": "#6bff8f",
+            "surface-variant": "#2d3449",
+            "secondary": "#ffb3ad",
+            "inverse-surface": "#dae2fd",
+            "on-surface-variant": "#bccbb9",
+            "secondary-fixed-dim": "#ffb3ad",
+            "surface-container-low": "#131b2e",
+            "on-secondary-fixed-variant": "#930013",
+            "surface-tint": "#4ae176",
+            "surface-container-highest": "#2d3449",
+            "secondary-container": "#a40217"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "gutter": "0.75rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Patrick Hand"],
+            "body-md": ["Patrick Hand"],
+            "label-md": ["Patrick Hand"],
+            "headline-md": ["Patrick Hand"],
+            "title-md": ["Patrick Hand"],
+            "title-lg": ["Patrick Hand"],
+            "display-lg-mobile": ["Patrick Hand"],
+            "body-lg": ["Patrick Hand"],
+            "headline-sm": ["Patrick Hand"],
+            "headline-lg": ["Patrick Hand"],
+            "label-lg": ["Patrick Hand"]
+          },
+          "fontSize": {
+            "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+      font-family: 'Patrick Hand', cursive;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-surface-container sticky top-0 z-40 w-full">
+<div class="flex justify-between items-center w-full px-4 max-w-3xl mx-auto h-14">
+<div class="flex items-center gap-2.5">
+<img alt="Doelloos logo" class="w-7 h-7 object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA4AiTj9FvxyPpaEeSgzGNmTRQ0TY_SMB3WTYxwPeirsZPR8LoAjszDBJX7C6fpx9DM1vP4Nw05vwK76Q4wR31rikk_9dqq18HtxCsShzYZy8jylMn8qWH-htwbK7G7sPOsWw_5LKU7t_ij7s_mDkdwzc0zZ2i7OwfIxmKSZC_tv5qDk4b5FzlPe8Sbjzwl-5pxiFxhOAAE581DMvIhyjNiMcQpD6sQn5yoZTeb5hBHkg"/>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Doelloos</span>
+<span class="hidden sm:inline-block text-on-surface-variant font-label-md text-label-md bg-surface-container-high px-2.5 py-1 rounded-full">501 · Double Out</span>
+</div>
+<!-- Desktop Nav Links -->
+<nav class="hidden md:flex items-center gap-2">
+<a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="#">Home</a>
+<a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-primary font-bold bg-surface-container-high" href="#">Play</a>
+<a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="#">Stats</a>
+</nav>
+<div class="flex items-center gap-2">
+<button class="min-h-[44px] min-w-[44px] px-3 rounded-lg bg-surface-container-high text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant hover:text-on-surface active:scale-95 transition-transform duration-150" id="lang-toggle" type="button">
+          EN / NL
+        </button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-3xl mx-auto px-4 pt-3 pb-24 md:pb-8 flex flex-col justify-between gap-4">
+<!-- Mobile Match Mode Pill -->
+<div class="sm:hidden flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">501 · Double Out</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Leg 1 of 3</span>
+</div>
+<!-- Top Half: Current Player Scorecard -->
+<section aria-label="Current Player" class="bg-surface-container rounded-xl p-4 border-2 border-primary-container flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="bg-primary-container text-on-primary-container font-label-md text-label-md px-3 py-1 rounded-full flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]" data-icon="gps_fixed">gps_fixed</span>
+<span>Your turn</span>
+</span>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Alex</h1>
+</div>
+<span class="font-title-md text-title-md text-on-surface-variant tabular-nums">Turn: <strong class="text-on-surface" id="turn-total">65</strong></span>
+</div>
+<!-- Huge Remaining Score -->
+<div class="flex items-baseline justify-between py-1">
+<span class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface tabular-nums" id="remaining-score">141</span>
+<span class="font-label-md text-label-md text-on-surface-variant">3-dart avg: 68.4</span>
+</div>
+<!-- 3 Tappable Dart Slots -->
+<div aria-label="Current turn darts" class="grid grid-cols-3 gap-3" role="group">
+<button class="dart-slot min-h-[48px] rounded-lg bg-surface-container-high border border-outline text-on-surface font-headline-sm text-headline-sm tabular-nums flex items-center justify-center active:scale-95 transition-transform duration-150" data-slot="0" type="button">
+          T20
+        </button>
+<button class="dart-slot min-h-[48px] rounded-lg bg-surface-container-high border border-outline text-on-surface font-headline-sm text-headline-sm tabular-nums flex items-center justify-center active:scale-95 transition-transform duration-150" data-slot="1" type="button">
+          5
+        </button>
+<button aria-current="true" class="dart-slot min-h-[48px] rounded-lg bg-surface-container-highest border-2 border-primary-container text-primary font-headline-sm text-headline-sm tabular-nums flex items-center justify-center active:scale-95 transition-transform duration-150" data-slot="2" type="button">
+          –
+        </button>
+</div>
+</section>
+<!-- Bottom Half: Thumb-Friendly Keypad -->
+<section aria-label="Score Keypad" class="flex flex-col gap-2.5 mt-auto">
+<!-- Multiplier / Special Row -->
+<div class="grid grid-cols-4 gap-2">
+<button aria-disabled="true" class="min-h-[52px] rounded-lg bg-surface-container border border-outline-variant text-outline-variant opacity-50 cursor-not-allowed font-headline-sm text-headline-sm flex items-center justify-center" disabled="" type="button">
+          2x
+        </button>
+<button class="mod-key min-h-[52px] rounded-lg bg-surface-container-high border border-outline text-on-surface font-headline-sm text-headline-sm flex items-center justify-center hover:bg-surface-variant active:scale-95 transition-transform duration-150" data-mod="T" type="button">
+          3x
+        </button>
+<button class="num-key min-h-[52px] rounded-lg bg-surface-container-high border border-outline text-on-surface font-headline-sm text-headline-sm flex items-center justify-center hover:bg-surface-variant active:scale-95 transition-transform duration-150" data-val="25" type="button">
+          B
+        </button>
+<button aria-label="Erase" class="min-h-[52px] rounded-lg bg-surface-container-high border border-error text-error font-headline-sm text-headline-sm flex items-center justify-center hover:bg-surface-variant active:scale-95 transition-transform duration-150" id="erase-btn" type="button">
+          ⌫
+        </button>
+</div>
+<!-- Number Grid + Confirm -->
+<div class="grid grid-cols-3 gap-2">
+<button class="num-key min-h-[56px] rounded-lg bg-surface-container-high border border-outline text-on-surface font-headline-sm text-headline-sm tabular-nums flex items-center justify-center hover:bg-surface-variant active:scale-95 transition-transform duration-150" data-val="1" type="button">1</button>
+<button class="num-key min-h-[56px] rounded-lg bg-surface-container-high border border-outline text-on-surface font-headline-sm text-headline-sm tabular-nums flex items-center justify-center hover:bg-surface-variant active:scale-95 transition-transform duration-150" data-val="2" type="button">2</button>
+<button class="num-key min-h-[56px] rounded-lg bg-surface-container-high border border-outline text-on-surface font-headline-sm text-headline-sm tabular-nums flex items-center justify-center hover:bg-surface-variant active:scale-95 transition-transform duration-150" data-val="3" type="button">3</button>
+<button class="num-key min-h-[56px] rounded-lg bg-surface-container-high border border-outline text-on-surface font-headline-sm text-headline-sm tabular-nums flex items-center justify-center hover:bg-surface-variant active:scale-95 transition-transform duration-150" data-val="4" type="button">4</button>
+<button class="num-key min-h-[56px] rounded-lg bg-surface-container-high border border-outline text-on-surface font-headline-sm text-headline-sm tabular-nums flex items-center justify-center hover:bg-surface-variant active:scale-95 transition-transform duration-150" data-val="5" type="button">5</button>
+<button class="num-key min-h-[56px] rounded-lg bg-surface-container-high border border-outline text-on-surface font-headline-sm text-headline-sm tabular-nums flex items-center justify-center hover:bg-surface-variant active:scale-95 transition-transform duration-150" data-val="6" type="button">6</button>
+<button class="num-key min-h-[56px] rounded-lg bg-surface-container-high border border-outline text-on-surface font-headline-sm text-headline-sm tabular-nums flex items-center justify-center hover:bg-surface-variant active:scale-95 transition-transform duration-150" data-val="7" type="button">7</button>
+<button class="num-key min-h-[56px] rounded-lg bg-surface-container-high border border-outline text-on-surface font-headline-sm text-headline-sm tabular-nums flex items-center justify-center hover:bg-surface-variant active:scale-95 transition-transform duration-150" data-val="8" type="button">8</button>
+<button class="num-key min-h-[56px] rounded-lg bg-surface-container-high border border-outline text-on-surface font-headline-sm text-headline-sm tabular-nums flex items-center justify-center hover:bg-surface-variant active:scale-95 transition-transform duration-150" data-val="9" type="button">9</button>
+<button class="min-h-[56px] rounded-lg bg-surface-container-high border border-outline text-on-surface font-headline-sm text-headline-sm flex items-center justify-center gap-1.5 hover:bg-surface-variant active:scale-95 transition-transform duration-150" id="undo-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="undo">undo</span>
+<span>Undo</span>
+</button>
+<button class="num-key min-h-[56px] rounded-lg bg-surface-container-high border border-outline text-on-surface font-headline-sm text-headline-sm tabular-nums flex items-center justify-center hover:bg-surface-variant active:scale-95 transition-transform duration-150" data-val="0" type="button">0</button>
+<button aria-label="Confirm Score" class="min-h-[56px] rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-2 hover:opacity-95 active:scale-95 transition-transform duration-150" id="confirm-btn" type="button">
+<span>✓</span>
+<span>Confirm</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface-container fixed bottom-0 left-0 w-full z-50">
+<div class="flex justify-around items-center px-4 py-2 max-w-3xl mx-auto">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1.5 min-h-[44px] min-w-[44px] hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-lg active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-lg px-4 py-1.5 min-h-[44px] min-w-[44px] active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="sports_score">sports_score</span>
+<span class="font-label-md text-label-md">Play</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1.5 min-h-[44px] min-w-[44px] hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-lg active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-md text-label-md">Stats</span>
+</a>
+</div>
+</nav>
+<script>
+    (function () {
+      const slots = document.querySelectorAll('.dart-slot');
+      let activeSlot = 2;
+      let activeMod = '';
+
+      function setActiveSlot(index) {
+        activeSlot = index;
+        slots.forEach((slot, i) => {
+          if (i === index) {
+            slot.classList.remove('border', 'border-outline', 'bg-surface-container-high', 'text-on-surface');
+            slot.classList.add('border-2', 'border-primary-container', 'bg-surface-container-highest', 'text-primary');
+            slot.setAttribute('aria-current', 'true');
+          } else {
+            slot.classList.remove('border-2', 'border-primary-container', 'bg-surface-container-highest', 'text-primary');
+            slot.classList.add('border', 'border-outline', 'bg-surface-container-high', 'text-on-surface');
+            slot.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      slots.forEach((slot, i) => {
+        slot.addEventListener('click', () => setActiveSlot(i));
+      });
+
+      document.querySelectorAll('.mod-key').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeMod = activeMod === btn.dataset.mod ? '' : btn.dataset.mod;
+          btn.classList.toggle('border-primary-container', activeMod === btn.dataset.mod);
+          btn.classList.toggle('text-primary', activeMod === btn.dataset.mod);
+        });
+      });
+
+      document.querySelectorAll('.num-key').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.val;
+          const label = val === '25' ? 'B' : (activeMod + val);
+          slots[activeSlot].textContent = label;
+          activeMod = '';
+          document.querySelectorAll('.mod-key').forEach(m => {
+            m.classList.remove('border-primary-container', 'text-primary');
+          });
+          if (activeSlot < 2) setActiveSlot(activeSlot + 1);
+        });
+      });
+
+      document.getElementById('erase-btn').addEventListener('click', () => {
+        slots[activeSlot].textContent = '–';
+      });
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doelloos — Statistics</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#dae2fd",
+            "on-surface-variant": "#bccbb9",
+            "primary-container": "#22c55e",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed-variant": "#7f2a21",
+            "on-secondary": "#68000a",
+            "surface-container-highest": "#2d3449",
+            "surface-variant": "#2d3449",
+            "on-error": "#690005",
+            "outline-variant": "#3d4a3d",
+            "error-container": "#93000a",
+            "outline": "#869585",
+            "muted-text": "#94A3B8",
+            "on-surface": "#dae2fd",
+            "surface-bright": "#31394d",
+            "on-tertiary": "#60130d",
+            "tertiary-fixed-dim": "#ffb4a9",
+            "on-primary-fixed": "#002109",
+            "tertiary-fixed": "#ffdad5",
+            "primary": "#4be277",
+            "surface-dim": "#0b1326",
+            "background": "#0b1326",
+            "on-secondary-fixed-variant": "#930013",
+            "surface-container-lowest": "#060e20",
+            "inverse-on-surface": "#283044",
+            "surface-container": "#171f33",
+            "primary-fixed": "#6bff8f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-container": "#76231b",
+            "tertiary": "#ffb5ab",
+            "surface-tint": "#4ae176",
+            "red-text-on-dark": "#F87171",
+            "secondary": "#ffb3ad",
+            "on-primary-container": "#004b1e",
+            "on-background": "#dae2fd",
+            "secondary-fixed-dim": "#ffb3ad",
+            "on-secondary-container": "#ffaea8",
+            "on-tertiary-fixed": "#410001",
+            "on-primary": "#003915",
+            "secondary-container": "#a40217",
+            "primary-fixed-dim": "#4ae176",
+            "surface-container-low": "#131b2e",
+            "surface-container-high": "#222a3d",
+            "tertiary-container": "#ff8b7c",
+            "main-text": "#F8FAFC",
+            "on-primary-fixed-variant": "#005321",
+            "secondary-fixed": "#ffdad7",
+            "surface": "#1E293B",
+            "inverse-primary": "#006e2f",
+            "on-secondary-fixed": "#410004"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "gutter": "0.75rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": [
+              "Patrick Hand"
+            ],
+            "label-md": [
+              "Patrick Hand"
+            ],
+            "display-lg-mobile": [
+              "Patrick Hand"
+            ],
+            "display-lg": [
+              "Patrick Hand"
+            ],
+            "label-lg": [
+              "Patrick Hand"
+            ],
+            "headline-lg": [
+              "Patrick Hand"
+            ],
+            "headline-sm": [
+              "Patrick Hand"
+            ],
+            "body-md": [
+              "Patrick Hand"
+            ],
+            "body-lg": [
+              "Patrick Hand"
+            ],
+            "title-lg": [
+              "Patrick Hand"
+            ],
+            "title-md": [
+              "Patrick Hand"
+            ]
+          },
+          "fontSize": {
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg": [
+              "64px",
+              {
+                "lineHeight": "72px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "400"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-lg": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: "Patrick Hand", cursive, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-main-text min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container dark:bg-surface-container">
+<div class="flex justify-between items-center w-full px-4 max-w-3xl mx-auto h-14">
+<div class="flex items-center gap-2.5">
+<img alt="Doelloos dartboard logo" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA4AiTj9FvxyPpaEeSgzGNmTRQ0TY_SMB3WTYxwPeirsZPR8LoAjszDBJX7C6fpx9DM1vP4Nw05vwK76Q4wR31rikk_9dqq18HtxCsShzYZy8jylMn8qWH-htwbK7G7sPOsWw_5LKU7t_ij7s_mDkdwzc0zZ2i7OwfIxmKSZC_tv5qDk4b5FzlPe8Sbjzwl-5pxiFxhOAAE581DMvIhyjNiMcQpD6sQn5yoZTeb5hBHkg"/>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface font-bold tracking-tight">Doelloos</span>
+</div>
+<button aria-label="Toggle language" class="min-h-[44px] min-w-[44px] px-3 rounded-lg bg-surface dark:bg-surface border border-muted-text text-main-text font-label-lg text-label-lg flex items-center justify-center hover:bg-surface-container-high dark:hover:bg-surface-container-high active:scale-95 transition-transform duration-150" id="lang-toggle" type="button">
+        EN / NL
+      </button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-3xl mx-auto px-4 pt-5 pb-28 space-y-6">
+<!-- Page Heading -->
+<div class="flex items-center justify-between">
+<h1 class="font-headline-lg text-headline-lg text-main-text">Statistics</h1>
+</div>
+<!-- Scalable Player Filter Bar -->
+<section aria-label="Player filter" class="relative space-y-2.5">
+<button aria-expanded="false" aria-haspopup="listbox" class="w-full h-12 px-4 rounded-xl bg-surface border border-muted-text text-main-text flex items-center justify-between hover:bg-surface-container-high active:scale-[0.99] transition-transform duration-150" id="player-selector-btn" type="button">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[22px]">filter_list</span>
+<span class="font-title-md text-title-md" id="selected-player-label">All players (24)</span>
+</span>
+<span class="material-symbols-outlined text-muted-text text-[22px]" id="selector-chevron">expand_more</span>
+</button>
+<!-- Quick-search input -->
+<div class="relative">
+<span class="material-symbols-outlined text-muted-text text-[20px] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input aria-label="Search player" class="w-full h-11 pl-10 pr-4 rounded-xl bg-surface-container border border-outline-variant text-main-text placeholder:text-muted-text font-body-lg text-body-lg focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="player-search-input" placeholder="Search player..." type="text"/>
+</div>
+<!-- Searchable Dropdown Panel -->
+<div class="hidden absolute left-0 right-0 top-[54px] z-30 bg-surface border border-muted-text rounded-xl overflow-hidden max-h-64 overflow-y-auto" id="player-dropdown" role="listbox">
+<button class="player-option w-full min-h-[44px] px-4 py-2.5 text-left flex items-center justify-between bg-primary-container text-on-primary-container font-title-md text-title-md font-bold" data-player="All" type="button">
+<span>All players (24)</span>
+<span class="material-symbols-outlined text-[20px]">check</span>
+</button>
+<button class="player-option w-full min-h-[44px] px-4 py-2.5 text-left flex items-center justify-between text-main-text hover:bg-surface-container-high font-title-md text-title-md border-t border-outline-variant" data-player="Alex" type="button">
+<span>Alex</span>
+<span class="font-body-md text-body-md text-muted-text tabular-nums">72.1 avg</span>
+</button>
+<button class="player-option w-full min-h-[44px] px-4 py-2.5 text-left flex items-center justify-between text-main-text hover:bg-surface-container-high font-title-md text-title-md border-t border-outline-variant" data-player="Sam" type="button">
+<span>Sam</span>
+<span class="font-body-md text-body-md text-muted-text tabular-nums">65.8 avg</span>
+</button>
+<button class="player-option w-full min-h-[44px] px-4 py-2.5 text-left flex items-center justify-between text-main-text hover:bg-surface-container-high font-title-md text-title-md border-t border-outline-variant" data-player="Jordy" type="button">
+<span>Jordy</span>
+<span class="font-body-md text-body-md text-muted-text tabular-nums">64.2 avg</span>
+</button>
+<button class="player-option w-full min-h-[44px] px-4 py-2.5 text-left flex items-center justify-between text-main-text hover:bg-surface-container-high font-title-md text-title-md border-t border-outline-variant" data-player="Mila" type="button">
+<span>Mila</span>
+<span class="font-body-md text-body-md text-muted-text tabular-nums">61.5 avg</span>
+</button>
+</div>
+</section>
+<!-- 2x2 Key Stats Grid -->
+<section aria-label="Key statistics" class="grid grid-cols-2 gap-3">
+<!-- Card 1: 3-dart avg -->
+<div class="bg-surface rounded-xl p-4 border border-outline-variant flex flex-col justify-between min-h-[116px]">
+<span class="font-body-md text-body-md text-muted-text">3-dart avg</span>
+<span class="font-display-lg-mobile text-display-lg-mobile text-main-text tabular-nums mt-1" id="stat-avg">68.4</span>
+</div>
+<!-- Card 2: Highest turn -->
+<div class="bg-surface rounded-xl p-4 border border-outline-variant flex flex-col justify-between min-h-[116px]">
+<span class="font-body-md text-body-md text-muted-text">Highest turn</span>
+<span class="font-display-lg-mobile text-display-lg-mobile text-main-text tabular-nums mt-1" id="stat-high">140</span>
+</div>
+<!-- Card 3: Checkout % -->
+<div class="bg-surface rounded-xl p-4 border border-outline-variant flex flex-col justify-between min-h-[116px]">
+<span class="font-body-md text-body-md text-muted-text">Checkout %</span>
+<div class="mt-1 space-y-2">
+<span class="font-display-lg-mobile text-display-lg-mobile text-main-text tabular-nums block leading-none" id="stat-checkout">33%</span>
+<div class="w-full h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" id="stat-checkout-bar" style="width: 33%;"></div>
+</div>
+</div>
+</div>
+<!-- Card 4: Games won -->
+<div class="bg-surface rounded-xl p-4 border border-outline-variant flex flex-col justify-between min-h-[116px]">
+<span class="font-body-md text-body-md text-muted-text">Games won</span>
+<span class="font-display-lg-mobile text-display-lg-mobile text-main-text tabular-nums mt-1" id="stat-won">12 / 24</span>
+</div>
+</section>
+<!-- Player Leaderboard Section -->
+<section aria-label="Player Leaderboard" class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-main-text">Player Leaderboard</h2>
+<span class="font-body-md text-body-md text-muted-text">24 players</span>
+</div>
+<div class="bg-surface rounded-xl border border-outline-variant divide-y divide-outline-variant" id="leaderboard-list">
+<!-- #1 Alex -->
+<div class="px-4 py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold flex items-center justify-center shrink-0 tabular-nums">#1</span>
+<span class="font-title-lg text-title-lg text-main-text">Alex</span>
+</div>
+<div class="flex items-center gap-4 text-right tabular-nums">
+<div>
+<span class="font-title-md text-title-md text-main-text block leading-tight">72.1</span>
+<span class="font-label-md text-label-md text-muted-text">3-dart avg</span>
+</div>
+<div>
+<span class="font-title-md text-title-md text-primary-container block leading-tight">7 / 12</span>
+<span class="font-label-md text-label-md text-muted-text">won</span>
+</div>
+</div>
+</div>
+<!-- #2 Sam -->
+<div class="px-4 py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-surface-container-highest text-main-text font-label-lg text-label-lg flex items-center justify-center shrink-0 tabular-nums">#2</span>
+<span class="font-title-lg text-title-lg text-main-text">Sam</span>
+</div>
+<div class="flex items-center gap-4 text-right tabular-nums">
+<div>
+<span class="font-title-md text-title-md text-main-text block leading-tight">65.8</span>
+<span class="font-label-md text-label-md text-muted-text">3-dart avg</span>
+</div>
+<div>
+<span class="font-title-md text-title-md text-main-text block leading-tight">3 / 8</span>
+<span class="font-label-md text-label-md text-muted-text">won</span>
+</div>
+</div>
+</div>
+<!-- #3 Jordy -->
+<div class="px-4 py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-surface-container-highest text-main-text font-label-lg text-label-lg flex items-center justify-center shrink-0 tabular-nums">#3</span>
+<span class="font-title-lg text-title-lg text-main-text">Jordy</span>
+</div>
+<div class="flex items-center gap-4 text-right tabular-nums">
+<div>
+<span class="font-title-md text-title-md text-main-text block leading-tight">64.2</span>
+<span class="font-label-md text-label-md text-muted-text">3-dart avg</span>
+</div>
+<div>
+<span class="font-title-md text-title-md text-main-text block leading-tight">2 / 4</span>
+<span class="font-label-md text-label-md text-muted-text">won</span>
+</div>
+</div>
+</div>
+<!-- #4 Mila -->
+<div class="px-4 py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-surface-container-highest text-main-text font-label-lg text-label-lg flex items-center justify-center shrink-0 tabular-nums">#4</span>
+<span class="font-title-lg text-title-lg text-main-text">Mila</span>
+</div>
+<div class="flex items-center gap-4 text-right tabular-nums">
+<div>
+<span class="font-title-md text-title-md text-main-text block leading-tight">61.5</span>
+<span class="font-label-md text-label-md text-muted-text">3-dart avg</span>
+</div>
+<div>
+<span class="font-title-md text-title-md text-main-text block leading-tight">4 / 9</span>
+<span class="font-label-md text-label-md text-muted-text">won</span>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full min-h-[44px] px-4 rounded-xl bg-surface border border-muted-text text-main-text font-title-md text-title-md flex items-center justify-center gap-2 hover:bg-surface-container-high active:scale-[0.99] transition-transform duration-150" id="show-all-players-btn" type="button">
+<span>Show all 24 players</span>
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</section>
+<!-- Recent Matches Section -->
+<section aria-label="Recent matches" class="space-y-3">
+<h2 class="font-headline-sm text-headline-sm text-main-text">Recent matches</h2>
+<div class="space-y-3">
+<!-- Match 1 -->
+<article class="bg-surface rounded-xl p-4 border border-outline-variant flex items-center justify-between gap-3">
+<div class="space-y-1">
+<h3 class="font-title-lg text-title-lg text-main-text">501 · Double Out</h3>
+<p class="font-body-md text-body-md text-muted-text tabular-nums">18 darts · Today</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold shrink-0">
+            Alex
+          </span>
+</article>
+<!-- Match 2 -->
+<article class="bg-surface rounded-xl p-4 border border-outline-variant flex items-center justify-between gap-3">
+<div class="space-y-1">
+<h3 class="font-title-lg text-title-lg text-main-text">301 · Double Out</h3>
+<p class="font-body-md text-body-md text-muted-text tabular-nums">14 darts · Yesterday</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface border border-muted-text text-main-text font-label-lg text-label-lg shrink-0">
+            Sam
+          </span>
+</article>
+<!-- Match 3 -->
+<article class="bg-surface rounded-xl p-4 border border-outline-variant flex items-center justify-between gap-3">
+<div class="space-y-1">
+<h3 class="font-title-lg text-title-lg text-main-text">501 · Straight Out</h3>
+<p class="font-body-md text-body-md text-muted-text tabular-nums">21 darts · 2 days ago</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold shrink-0">
+            Alex
+          </span>
+</article>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-50 bg-surface-container dark:bg-surface-container">
+<div class="flex justify-around items-center px-4 py-2 max-w-3xl mx-auto">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1.5 min-h-[44px] min-w-[44px] rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-transform duration-150" href="#home">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1.5 min-h-[44px] min-w-[44px] rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-transform duration-150" href="#play">
+<span class="material-symbols-outlined" data-icon="sports_score">sports_score</span>
+<span class="font-label-md text-label-md">Play</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-lg px-4 py-1.5 min-h-[44px] min-w-[44px] active:scale-95 transition-transform duration-150" href="#stats">
+<span class="material-symbols-outlined" data-icon="leaderboard" data-weight="fill" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+<span class="font-label-md text-label-md font-bold">Stats</span>
+</a>
+</div>
+</nav>
+<script>
+    (function () {
+      const statsByPlayer = {
+        All: { label: "All players (24)", avg: "68.4", high: "140", checkout: "33%", checkoutWidth: "33%", won: "12 / 24" },
+        Alex: { label: "Alex", avg: "72.1", high: "140", checkout: "38%", checkoutWidth: "38%", won: "7 / 12" },
+        Sam: { label: "Sam", avg: "65.8", high: "125", checkout: "29%", checkoutWidth: "29%", won: "3 / 8" },
+        Jordy: { label: "Jordy", avg: "64.2", high: "120", checkout: "25%", checkoutWidth: "25%", won: "2 / 4" },
+        Mila: { label: "Mila", avg: "61.5", high: "118", checkout: "27%", checkoutWidth: "27%", won: "4 / 9" }
+      };
+
+      const selectorBtn = document.getElementById("player-selector-btn");
+      const selectorChevron = document.getElementById("selector-chevron");
+      const selectedLabel = document.getElementById("selected-player-label");
+      const dropdown = document.getElementById("player-dropdown");
+      const searchInput = document.getElementById("player-search-input");
+      const options = document.querySelectorAll(".player-option");
+
+      const avgEl = document.getElementById("stat-avg");
+      const highEl = document.getElementById("stat-high");
+      const checkoutEl = document.getElementById("stat-checkout");
+      const checkoutBarEl = document.getElementById("stat-checkout-bar");
+      const wonEl = document.getElementById("stat-won");
+
+      function toggleDropdown(forceState) {
+        const isOpen = typeof forceState === "boolean" ? forceState : dropdown.classList.contains("hidden");
+        dropdown.classList.toggle("hidden", !isOpen);
+        selectorBtn.setAttribute("aria-expanded", String(isOpen));
+        selectorChevron.textContent = isOpen ? "expand_less" : "expand_more";
+      }
+
+      selectorBtn.addEventListener("click", function () {
+        toggleDropdown();
+      });
+
+      searchInput.addEventListener("focus", function () {
+        toggleDropdown(true);
+      });
+
+      searchInput.addEventListener("input", function () {
+        const query = searchInput.value.trim().toLowerCase();
+        toggleDropdown(true);
+        options.forEach(function (opt) {
+          const name = opt.getAttribute("data-player").toLowerCase();
+          const text = opt.textContent.toLowerCase();
+          opt.classList.toggle("hidden", query !== "" && !name.includes(query) && !text.includes(query));
+        });
+      });
+
+      options.forEach(function (opt) {
+        opt.addEventListener("click", function () {
+          const player = opt.getAttribute("data-player");
+          const data = statsByPlayer[player] || statsByPlayer.All;
+
+          selectedLabel.textContent = data.label;
+          avgEl.textContent = data.avg;
+          highEl.textContent = data.high;
+          checkoutEl.textContent = data.checkout;
+          checkoutBarEl.style.width = data.checkoutWidth;
+          wonEl.textContent = data.won;
+
+          toggleDropdown(false);
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!selectorBtn.contains(e.target) && !dropdown.contains(e.target) && !searchInput.contains(e.target)) {
+          toggleDropdown(false);
+        }
+      });
+
+      const langToggle = document.getElementById("lang-toggle");
+      let isEnglish = true;
+      langToggle.addEventListener("click", function () {
+        isEnglish = !isEnglish;
+        langToggle.textContent = isEnglish ? "EN / NL" : "NL / EN";
+      });
+    })();
+  </script>
+</body></html>

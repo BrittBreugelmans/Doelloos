@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doelloos — Match Winner</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#690005",
+            "tertiary": "#ffb5ab",
+            "inverse-on-surface": "#283044",
+            "error-container": "#93000a",
+            "primary": "#4be277",
+            "surface": "#0b1326",
+            "on-tertiary": "#60130d",
+            "on-secondary-fixed": "#410004",
+            "on-error-container": "#ffdad6",
+            "surface-container": "#171f33",
+            "on-tertiary-container": "#76231b",
+            "on-tertiary-fixed": "#410001",
+            "on-secondary": "#68000a",
+            "outline-variant": "#3d4a3d",
+            "outline": "#869585",
+            "tertiary-fixed": "#ffdad5",
+            "tertiary-fixed-dim": "#ffb4a9",
+            "tertiary-container": "#ff8b7c",
+            "on-primary-container": "#004b1e",
+            "on-secondary-container": "#ffaea8",
+            "surface-container-lowest": "#060e20",
+            "primary-container": "#22c55e",
+            "on-tertiary-fixed-variant": "#7f2a21",
+            "primary-fixed-dim": "#4ae176",
+            "background": "#0b1326",
+            "on-primary": "#003915",
+            "surface-bright": "#31394d",
+            "error": "#ffb4ab",
+            "secondary-fixed": "#ffdad7",
+            "inverse-primary": "#006e2f",
+            "surface-container-high": "#222a3d",
+            "on-surface": "#dae2fd",
+            "surface-dim": "#0b1326",
+            "on-primary-fixed-variant": "#005321",
+            "on-primary-fixed": "#002109",
+            "on-background": "#dae2fd",
+            "primary-fixed": "#6bff8f",
+            "surface-variant": "#2d3449",
+            "secondary": "#ffb3ad",
+            "inverse-surface": "#dae2fd",
+            "on-surface-variant": "#bccbb9",
+            "secondary-fixed-dim": "#ffb3ad",
+            "surface-container-low": "#131b2e",
+            "on-secondary-fixed-variant": "#930013",
+            "surface-tint": "#4ae176",
+            "surface-container-highest": "#2d3449",
+            "secondary-container": "#a40217"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "gutter": "0.75rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "display-lg": [
+              "Patrick Hand"
+            ],
+            "body-md": [
+              "Patrick Hand"
+            ],
+            "label-md": [
+              "Patrick Hand"
+            ],
+            "headline-md": [
+              "Patrick Hand"
+            ],
+            "title-md": [
+              "Patrick Hand"
+            ],
+            "title-lg": [
+              "Patrick Hand"
+            ],
+            "display-lg-mobile": [
+              "Patrick Hand"
+            ],
+            "body-lg": [
+              "Patrick Hand"
+            ],
+            "headline-sm": [
+              "Patrick Hand"
+            ],
+            "headline-lg": [
+              "Patrick Hand"
+            ],
+            "label-lg": [
+              "Patrick Hand"
+            ]
+          },
+          "fontSize": {
+            "display-lg": [
+              "64px",
+              {
+                "lineHeight": "72px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-lg": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "400"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container" style="font-family: 'Patrick Hand', cursive;">
+<header class="bg-surface docked full-width top-0 w-full">
+<div class="flex justify-between items-center w-full px-4 max-w-3xl mx-auto h-14">
+<div class="flex items-center gap-2.5">
+<img alt="Doelloos dartboard logo" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA4AiTj9FvxyPpaEeSgzGNmTRQ0TY_SMB3WTYxwPeirsZPR8LoAjszDBJX7C6fpx9DM1vP4Nw05vwK76Q4wR31rikk_9dqq18HtxCsShzYZy8jylMn8qWH-htwbK7G7sPOsWw_5LKU7t_ij7s_mDkdwzc0zZ2i7OwfIxmKSZC_tv5qDk4b5FzlPe8Sbjzwl-5pxiFxhOAAE581DMvIhyjNiMcQpD6sQn5yoZTeb5hBHkg"/>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Doelloos</span>
+</div>
+<button class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface px-3 py-2 rounded-lg min-h-[44px] min-w-[44px] flex items-center justify-center active:scale-95 transition-transform duration-150" id="lang-toggle" type="button">
+        EN / NL
+      </button>
+</div>
+</header>
+<main class="flex-1 w-full max-w-3xl mx-auto px-4 py-6 flex flex-col gap-6">
+<section class="bg-surface-container rounded-xl p-6 flex flex-col items-center text-center border border-outline-variant">
+<div class="inline-flex items-center gap-2 bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full mb-4">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+<span class="font-label-lg text-label-lg">Winner</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface-variant mb-1">Congrats!</p>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-3">Alex</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Finished 501 in 18 darts · Double 16</p>
+</section>
+<section class="flex flex-col gap-3">
+<h2 class="font-title-md text-title-md text-on-surface-variant px-1">Final scores</h2>
+<div class="bg-surface-container rounded-xl overflow-hidden border border-outline-variant divide-y divide-outline-variant">
+<div class="flex items-center justify-between px-4 min-h-[56px] bg-surface-container-high">
+<div class="flex items-center gap-3">
+<span class="font-title-md text-title-md text-primary tabular-nums w-5">1.</span>
+<span class="font-title-md text-title-md text-on-surface">Alex</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="font-label-md text-label-md bg-primary-container text-on-primary-container px-2.5 py-0.5 rounded-full">Winner</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">0</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-4 min-h-[52px]">
+<div class="flex items-center gap-3">
+<span class="font-body-lg text-body-lg text-on-surface-variant tabular-nums w-5">2.</span>
+<span class="font-body-lg text-body-lg text-on-surface">Sam</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface-variant tabular-nums">48</span>
+</div>
+<div class="flex items-center justify-between px-4 min-h-[52px]">
+<div class="flex items-center gap-3">
+<span class="font-body-lg text-body-lg text-on-surface-variant tabular-nums w-5">3.</span>
+<span class="font-body-lg text-body-lg text-on-surface">Jordy</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface-variant tabular-nums">112</span>
+</div>
+</div>
+</section>
+<section class="mt-auto pt-2 flex flex-col gap-3">
+<button class="w-full min-h-[48px] bg-primary-container text-on-primary-container font-title-md text-title-md rounded-lg flex items-center justify-center gap-2 active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span>Back to home</span>
+</button>
+<button class="w-full min-h-[48px] bg-surface-container border border-outline text-on-surface font-title-md text-title-md rounded-lg flex items-center justify-center gap-2.5 hover:bg-surface-container-high active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">leaderboard</span>
+<span>Statistics</span>
+<span class="font-label-md text-label-md bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded-full">Coming soon</span>
+</button>
+</section>
+</main>
+<script>
+    const langToggle = document.getElementById('lang-toggle');
+    if (langToggle) {
+      langToggle.addEventListener('click', () => {
+        langToggle.classList.toggle('text-primary');
+      });
+    }
+  </script>
+</body></html>
