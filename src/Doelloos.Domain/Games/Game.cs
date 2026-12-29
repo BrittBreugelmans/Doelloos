@@ -6,14 +6,15 @@ public sealed class Game<TState>
 {
     private const int DartsPerTurn = 3;
 
-    private readonly List<List<Dart>> _turns = [[]];
+    private readonly List<List<Dart>> _turns;
     private bool _closed;
     private bool _abandoned;
 
-    private Game(IGameRules<TState> rules, IReadOnlyList<string> names)
+    private Game(IGameRules<TState> rules, IReadOnlyList<string> names, IReadOnlyList<IReadOnlyList<Dart>> turns)
     {
         Rules = rules;
         Players = names;
+        _turns = turns.Select(turn => turn.ToList()).ToList();
         Recalculate();
     }
 
@@ -21,8 +22,9 @@ public sealed class Game<TState>
     public IReadOnlyList<string> Players { get; }
 
     public TState State { get; private set; } = default!;
-    public Turn CurrentTurn { get; private set; } = default!;
+    public Turn CurrentTurn => Turns[^1];
     public IReadOnlyList<int> Winners { get; private set; } = [];
+    public IReadOnlyList<Turn> Turns { get; private set; } = [];
 
     public int CurrentPlayer => CurrentTurn.Player;
 
@@ -30,15 +32,16 @@ public sealed class Game<TState>
         _closed ? GameStatus.Closed :
         Winners.Count > 0 ? GameStatus.Finished : GameStatus.InProgress;
 
-    public static Game<TState> Start(IGameRules<TState> rules, IReadOnlyList<string> playerNames)
+    private static List<string> ValidateNames(IGameRules<TState> rules, IReadOnlyList<string> playerNames)
     {
         var errors = GameSetup.Validate(playerNames, rules.MinPlayers);
         if (errors.Count > 0)
             throw new ArgumentException($"Invalid game setup: {string.Join(", ", errors)}", nameof(playerNames));
 
-        var names = playerNames.Select(name => name.Trim()).ToList();
-        return new(rules, names);
+        return playerNames.Select(name => name.Trim()).ToList();
     }
+
+    public static Game<TState> Start(IGameRules<TState> rules, IReadOnlyList<string> playerNames) => new(rules, ValidateNames(rules, playerNames), [[]]);
 
     public void Throw(Dart dart)
     {
@@ -48,6 +51,30 @@ public sealed class Game<TState>
 
         _turns[^1].Add(dart);
         Recalculate();
+    }
+
+    public static Game<TState> Restore(IGameRules<TState> rules, IReadOnlyList<string> playerNames,
+        IReadOnlyList<IReadOnlyList<Dart>> turns, bool closed, bool abandoned)
+    {
+        var names = ValidateNames(rules, playerNames);
+
+        //TODO voor de replay: closed en abandoned, geen beurten, een beurt met te veel darts
+        if (closed && abandoned) throw new ArgumentException("Game can't be closed and abandoned at the same time");
+        if (turns.Count == 0) throw new ArgumentException("Turns must have at least one turn");
+
+        var game = new Game<TState>(rules, names, turns);
+
+        var dartsIn = turns.Sum(turn => turn.Count);
+        var dartsKept = game.Turns.Sum(turn => turn.Darts.Count);
+        if (dartsIn != dartsKept) throw new ArgumentException("Darts must have the same number of turns");
+
+        
+
+        //TODO na de replay: weggevallen darts, een beurt na de winst, closed zonder winnaar, abandoned met winnaar
+
+        game._closed = closed;
+        game._abandoned = abandoned;
+        return game;
     }
 
     public void ConfirmTurn()
@@ -100,6 +127,7 @@ public sealed class Game<TState>
     {
         var state = Rules.Start(Players.Count);
         IReadOnlyList<int> winners = [];
+        List<Turn> turns = [];
 
         for (var t = 0; t < _turns.Count; t++)
         {
@@ -131,10 +159,12 @@ public sealed class Game<TState>
 
             _turns[t] = kept;
             var complete = bust || winners.Count > 0 || kept.Count == DartsPerTurn;
-            CurrentTurn = new Turn(player, kept, complete ? TurnStatus.Complete : TurnStatus.Open, bust);
+            turns.Add(new Turn(player, kept, complete ? TurnStatus.Complete : TurnStatus.Open, bust));
+            if (winners.Count > 0) break;
         }
 
         State = state;
         Winners = winners;
+        Turns = turns;
     }
 }

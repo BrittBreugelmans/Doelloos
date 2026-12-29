@@ -80,13 +80,24 @@ Digits (follow from "only segments 1–20 and 25 exist"; confirmed 2026-12-19):
 A small sidebar shows the score of every dart of the current turn. Pressing `✓` on the
 third dart (or on a dart that busts) confirms the whole turn; only then is the next player up.
 
+After a bust, the bust panel covers the keypad until a player taps **Next** or **Undo**
+([bust animation](../animations/bust/bust-animation.html)). The turn is already confirmed at that
+moment: the panel only gives the players time to see the bust.
+
+- **Next** closes the panel. The keypad is there again for the next player.
+- **Undo** takes back the busting dart. The bust is cancelled and the same player continues.
+
 ## Correcting
 
 - **Before `✓`**: `⌫` erases the last key, one key at a time.
 - **Before the turn is confirmed**: tap a dart in the sidebar to erase it and enter it again.
   The turn is recalculated from its start (spec 003 FR-019).
-- **After the turn is confirmed**: darts are taken back with undo (spec 002 FR-007). How undo
-  is reached on the screen is still open (see below).
+- **After the turn is confirmed**: darts are taken back with undo (spec 002 FR-007).
+
+**Undo** is a separate key on the keypad, next to `0`
+([undo animation](../animations/undo/undo-animation.html)). It takes back the last confirmed dart,
+also from an earlier turn, and can be used repeatedly. It is disabled while keys are pressed for
+the current dart (`⌫` erases those) and when there is no dart to take back.
 
 ## Where the rules live
 
@@ -98,5 +109,4 @@ The keypad never calculates scores.
 
 ## Open questions
 
-- How does the player undo a dart of a confirmed turn: a separate undo key (recommended), or
-  `⌫` when no key has been pressed for the current dart?
+None. The undo key was decided on 2026-12-29: a separate key (see "Correcting").

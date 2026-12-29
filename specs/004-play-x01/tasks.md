@@ -38,7 +38,7 @@ Phase 2, before any screen, so every story only adds screens (plan: Implementati
 
 **Purpose**: The new projects and the local database, so everything after builds.
 
-- [ ] T001 Run `dotnet build` and `dotnet test` from the repository root on branch `004-play-x01` and confirm 0 warnings and 90 passing tests
+- [x] T001 Run `dotnet build` and `dotnet test` from the repository root on branch `004-play-x01` and confirm 0 warnings and 90 passing tests
 - [ ] T002 Create the class library src/Doelloos.Contracts/Doelloos.Contracts.csproj (no references, no packages), add it to Doelloos.slnx, and reference it from src/Doelloos.Api/Doelloos.Api.csproj and src/Doelloos.Web/Doelloos.Web.csproj (research R1)
 - [ ] T003 [P] Create the xUnit v3 project tests/Doelloos.Api.Tests/Doelloos.Api.Tests.csproj with `Microsoft.AspNetCore.Mvc.Testing` and `Testcontainers.PostgreSql`, referencing Api and Contracts; add it to Doelloos.slnx (research R13)
 - [ ] T004 [P] Create the xUnit v3 project tests/Doelloos.Web.Tests/Doelloos.Web.Tests.csproj with `bunit`, referencing Web and Contracts; add it to Doelloos.slnx (research R13)
@@ -58,7 +58,7 @@ storage, languages, dart input). After this phase a full game can be played over
 
 ### Domain additions (research R2, R7; data-model §1)
 
-- [ ] T007 Add `Turns` to `Game<TState>` in src/Doelloos.Domain/Games/Game.cs: `Recalculate()` keeps every `Turn` it builds in a list and `CurrentTurn` is its last item (`data-model.md` `Game<TState>.Turns`)
+- [x] T007 Add `Turns` to `Game<TState>` in src/Doelloos.Domain/Games/Game.cs: `Recalculate()` keeps every `Turn` it builds in a list and `CurrentTurn` is its last item (`data-model.md` `Game<TState>.Turns`)
 - [ ] T008 Add the static factory `Game<TState>.Restore(rules, playerNames, turns, closed, abandoned)` in src/Doelloos.Domain/Games/Game.cs: same setup checks as `Start`, copy the turns, `Recalculate()`, then refuse `closed` without a winner and `abandoned` with one (`data-model.md` `Game<TState>.Restore`) (depends on T007)
 - [ ] T009 Write tests/Doelloos.Domain.Tests/Games/RestoreTests.cs: `Turns` has one entry per turn and ends with `CurrentTurn`; for the three games of the SC-003 test of spec 003, `Restore` with the darts of `Turns` gives the same game (players, scores, current turn, status, winners); a restored closed or abandoned game keeps its status; invalid `closed`/`abandoned` combinations throw (depends on T008)
 - [ ] T010 Add `SetupError.NameTooLong`, `GameSetup.MaxNameLength = 50`, the `SetupProblem(SetupError Error, int? PlayerIndex)` record and `GameSetup.Check(playerNames, minPlayers)` in src/Doelloos.Domain/Games/GameSetup.cs; `Validate` returns the distinct errors of `Check`, so its callers do not change (`data-model.md` `SetupProblem`, `GameSetup.Check`, `SetupError.NameTooLong`)
