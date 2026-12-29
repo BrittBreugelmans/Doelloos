@@ -86,6 +86,8 @@ average or a checkout suggestion), this spec wins: see Out of Scope.
   can confirm again; the standing shown stays the last known one.
 - Q: What does Play in the navigation do when no game is in progress? → A: It opens a
   "no game in progress" step with a button that leads home to start a new game.
+- Q (during planning): What happens to a game that has a winner but is not closed when a new game
+  is started? → A: After the same confirmation it is closed, not abandoned, so its result is kept.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -240,7 +242,7 @@ each one leads or which message it shows.
 - The connection drops while a dart is confirmed: the dart is not counted, a message says there
   is no connection, and the entered keys stay so it can be confirmed again (FR-027).
 - A new game is started while a game with a winner is not yet closed: it counts as in progress,
-  so the same confirmation is asked (FR-024).
+  so the same confirmation is asked; on confirming, that game is closed, not abandoned (FR-024).
 - Someone else learns the game's identifier: they can view and play that game (accepted, see
   Assumptions).
 
@@ -315,8 +317,9 @@ FR-012 on top of the rules of spec 003.
   let the player resume it.
 - **FR-024**: Starting a new game while a game is in progress MUST first ask the player to
   confirm that the game in progress will be abandoned. Only after confirming is the old game
-  abandoned (spec 002 FR-010, spec 003 FR-013); cancelling changes nothing. There is at most one
-  game in progress per device.
+  abandoned (spec 002 FR-010, spec 003 FR-013); cancelling changes nothing. A game that has a
+  winner but is not closed yet is closed instead, so its result is kept (spec 002 FR-008). There
+  is at most one game in progress per device.
 - **FR-019**: A game MUST be reachable by its identifier alone; no login is needed in this phase.
 
 #### Navigation
